@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.db import models
 
+from .constants import PENYEBAB_CHOICES, PENYEBAB_TIDAK_ADA
+
 
 class Penyakit(models.Model):
     STATUS_CHOICES = [
@@ -11,6 +13,8 @@ class Penyakit(models.Model):
     label_id = models.PositiveSmallIntegerField(unique=True)
     nama = models.CharField(max_length=200)
     nama_en = models.CharField(max_length=200, blank=True)
+    penyebab = models.CharField(max_length=20, choices=PENYEBAB_CHOICES, default=PENYEBAB_TIDAK_ADA)
+    dimodelkan = models.BooleanField(default=False)
     deskripsi = models.TextField(blank=True)
     gejala = models.TextField(blank=True)
     saran_penanganan_umum = models.TextField(blank=True)
@@ -28,6 +32,10 @@ class Penyakit(models.Model):
     @property
     def is_draft(self):
         return self.status_verifikasi == "draft"
+
+    @property
+    def penyebab_label(self):
+        return dict(PENYEBAB_CHOICES).get(self.penyebab, self.penyebab)
 
 
 class Prediksi(models.Model):

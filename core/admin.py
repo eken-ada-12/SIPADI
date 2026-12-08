@@ -1,11 +1,12 @@
 from django.contrib import admin
 from .models import Penyakit, Prediksi, PrediksiFoto, UmpanBalik
+from .constants import EDUKASI_LABEL_IDS, LABEL_KOREKSI_LAINNYA
 
 
 @admin.register(Penyakit)
 class PenyakitAdmin(admin.ModelAdmin):
-    list_display = ("label_id", "nama", "status_verifikasi", "updated_at")
-    list_filter = ("status_verifikasi",)
+    list_display = ("label_id", "nama", "penyebab", "dimodelkan", "status_verifikasi", "updated_at")
+    list_filter = ("status_verifikasi", "penyebab", "dimodelkan")
     search_fields = ("nama", "nama_en", "deskripsi")
 
 
@@ -33,6 +34,19 @@ class PrediksiFotoAdmin(admin.ModelAdmin):
 
 @admin.register(UmpanBalik)
 class UmpanBalikAdmin(admin.ModelAdmin):
-    list_display = ("id", "prediksi", "hasil_sesuai", "label_koreksi", "created_at")
-    list_filter = ("hasil_sesuai", "label_koreksi")
+    list_display = ("id", "prediksi", "hasil_sesuai", "label_koreksi_tampil", "created_at")
+    list_filter = ("hasil_sesuai",)
     search_fields = ("prediksi__id", "catatan")
+
+    @admin.display(description="Label koreksi")
+    def label_koreksi_tampil(self, obj):
+        v = obj.label_koreksi
+        if v is None:
+            return "-"
+        if v == LABEL_KOREKSI_LAINNYA:
+            return "Penyakit lain / tidak ada di daftar"
+        p = Penyakit.objects.filter(label_id=v).first()
+        if p:
+            suffix = " (belum dimodelkan)" if not p.dimodelkan else ""
+            return f"{p.label_id} - {p.nama}{suffix}"
+        return str(v)

@@ -7,6 +7,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
+from core.constants import EDUKASI_LABEL_IDS, LABEL_KOREKSI_LAINNYA, MODEL_LABEL_IDS
 from core.models import Penyakit, Prediksi, PrediksiFoto, UmpanBalik
 from ml.config import INDEX_TO_LABEL_ID, LABEL_ID_TO_INDEX, LABEL_NAMES
 from ml.multifoto import combine_photo_results
@@ -66,15 +67,26 @@ class PageTests(TestCase):
         response = self.client.get(reverse("core:home"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "SIPADI")
+        self.assertContains(response, "SIPADI mengenali 6 penyakit daun padi")
 
     def test_identifikasi_page_renders(self):
         response = self.client.get(reverse("core:identifikasi"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Unggah Foto Daun Padi")
+        self.assertContains(response, "SIPADI mengenali 6 penyakit daun padi")
 
     def test_hasil_404_for_missing(self):
         response = self.client.get(reverse("core:hasil", args=[99999]))
         self.assertEqual(response.status_code, 404)
+
+    def test_penyakit_lain_page_renders(self):
+        response = self.client.get(reverse("core:penyakit_lain"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Penyakit Lain (Belum Dikenali Model)")
+        self.assertContains(response, "Gosong palsu")
+        self.assertContains(response, "Bercak garis bakteri")
+        self.assertContains(response, "Kerdil hampa")
+        self.assertContains(response, "Gejala di foto tidak cocok?")
 
 
 class MappingTests(TestCase):

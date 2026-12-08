@@ -1,6 +1,6 @@
 {% extends "core/base.html" %}
 
-{% block title %}SIPADI - Identifikasi Penyakit Blas Padi{% endblock %}
+{% block title %}SIPADI - Identifikasi Penyakit Daun Padi{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -10,6 +10,10 @@
         <div class="eyebrow mb-3"><i class="bi bi-stars me-1"></i> Aplikasi untuk Petani Padi</div>
         <h1 class="display-5 fw-extrabold lh-sm mb-3">Kenali gejala <span class="text-brand">penyakit daun padi</span> lebih cepat dari foto.</h1>
         <p class="lead text-secondary mb-4">SIPADI membantu identifikasi awal penyakit daun padi dari foto daun, menampilkan top-3 kemungkinan, confidence, dan saran umum tindak lanjut.</p>
+        <div class="alert alert-light border small mb-4" role="note">
+          <i class="bi bi-info-circle text-brand me-1"></i>
+          <strong>Ruang lingkup SIPADI:</strong> SIPADI mengenali 6 penyakit daun padi (Hawar daun bakteri, Bercak cokelat, Hawar pelepah, Tungro, Bercak cokelat sempit, Blas) dan daun sehat. Penyakit lain belum dikenali dan dapat salah terklasifikasi.
+        </div>
         <div class="d-flex flex-wrap gap-2 mb-4">
           <a href="{% url 'core:identifikasi' %}" class="btn btn-brand btn-lg px-4">Mulai Identifikasi</a>
           <a href="#cara-kerja" class="btn btn-outline-brand btn-lg px-4">Lihat Cara Kerja</a>
@@ -108,11 +112,16 @@
       <div class="col-lg-6">
         <div class="eyebrow mb-2">Kategori Deteksi</div>
         <h2 class="fw-bold mb-3">Fokus pada gejala penyakit daun padi</h2>
-        <p class="text-secondary">Model saat ini mengenali 7 kelas daun padi (sehat, hawar daun bakteri, bercak cokelat, hawar pelepah, tungro, bercak cokelat sempit, blas daun). Label "gambar tidak sesuai" belum dilatih sebagai kelas model.</p>
+        <p class="text-secondary">SIPADI mengenali 6 penyakit daun padi (Hawar daun bakteri, Bercak cokelat, Hawar pelepah, Tungro, Bercak cokelat sempit, Blas) dan daun sehat. Penyakit lain belum dikenali dan dapat salah terklasifikasi.</p>
         <div class="d-grid gap-2">
           {% for code, label in categories %}
           <div class="category-item"><span class="code">{{ code }}</span><span>{{ label }}</span></div>
           {% endfor %}
+        </div>
+        <div class="mt-3">
+          <a href="{% url 'core:penyakit_lain' %}" class="btn btn-outline-brand btn-sm">
+            <i class="bi bi-journal-medical me-1"></i>Lihat penyakit lain (belum dikenali model)
+          </a>
         </div>
       </div>
       <div class="col-lg-6">
@@ -122,6 +131,7 @@
             <div>
               <h5 class="fw-semibold">Penting: Identifikasi Awal</h5>
               <p class="text-secondary mb-2">Hasil SIPADI bukan diagnosis pasti. Model tidak mendeteksi gambar non-padi; gunakan foto daun padi yang jelas. Kualitas gambar, cahaya, dan variasi gejala dapat memengaruhi hasil.</p>
+              <p class="text-secondary mb-2">SIPADI mengenali 6 penyakit daun padi (Hawar daun bakteri, Bercak cokelat, Hawar pelepah, Tungro, Bercak cokelat sempit, Blas) dan daun sehat. Penyakit lain belum dikenali dan dapat salah terklasifikasi.</p>
               <p class="text-secondary mb-0">Untuk keputusan penanganan, konfirmasikan hasil dengan penyuluh atau ahli pertanian setempat. Informasi penyakit ditampilkan sebagai informasi umum (draft, perlu verifikasi pakar).</p>
             </div>
           </div>

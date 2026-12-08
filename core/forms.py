@@ -1,5 +1,12 @@
 from django import forms
 from .models import UmpanBalik, Penyakit
+from .constants import (
+    ALLOWED_KOREKSI_LABEL_IDS,
+    EDUKASI_LABEL_IDS,
+    LABEL_KOREKSI_LAINNYA,
+    LABEL_KOREKSI_NON_MODEL_CHOICES,
+    MODEL_LABEL_IDS,
+)
 
 
 class IdentifikasiForm(forms.Form):
@@ -33,8 +40,22 @@ class UmpanBalikForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         choices = [("", "Pilih label koreksi (opsional)")]
-        for p in Penyakit.objects.filter(label_id__in=[0,1,2,3,4,5,7]).order_by("label_id"):
+        for p in Penyakit.objects.filter(dimodelkan=True, label_id__in=list(MODEL_LABEL_IDS)).order_by("label_id"):
             choices.append((p.label_id, f"{p.label_id} - {p.nama}"))
+        for label_id, label in LABEL_KOREKSI_NON_MODEL_CHOICES:
+            choices.append((label_id, label))
+        for p in Penyakit.objects.filter(dimodelkan=False, label_id__in=list(EDUKASI_LABEL_IDS)).order_by("label_id"):
+            choices.append((p.label_id, f"{p.nama} (belum dimodelkan)"))
         self.fields["label_koreksi"].required = False
         self.fields["label_koreksi"].widget = forms.Select(attrs={"class": "form-select"}, choices=choices)
         self.fields["hasil_sesuai"].widget.attrs.update({"class": "form-select"})
+
+    def clean_label_koreksi(self):
+        value = self.cleaned_data.get("label_koreksi")
+        if value in (None, ""):
+            return None
+        if value not in ALLOWED_KOREKSI_LABEL_IDS:
+            raise forms.ValidationError("Label koreksi tidak valid.")
+        if value in EDUKASI_LABEL_IDS and not Penyakit.objects.filter(label_id=value, dimodelkan=False).exists():
+            raise forms.ValidationError("Label koreksi tidak valid.")
+        return value

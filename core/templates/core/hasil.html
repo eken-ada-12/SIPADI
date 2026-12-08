@@ -166,6 +166,19 @@
             <strong>Disclaimer:</strong> Hasil ini adalah identifikasi awal berbasis AI, bukan diagnosis pasti. Sistem dapat menandai gambar buram/tidak dikenali, tetapi bukan detektor non-padi yang tervalidasi penuh. Keputusan penanganan sebaiknya dikonfirmasi dengan penyuluh atau ahli pertanian.
           </div>
 
+          <div class="alert alert-light border small mb-3" role="note">
+            <i class="bi bi-info-circle text-brand me-1"></i>
+            <strong>Ruang lingkup SIPADI:</strong> SIPADI mengenali 6 penyakit daun padi (Hawar daun bakteri, Bercak cokelat, Hawar pelepah, Tungro, Bercak cokelat sempit, Blas) dan daun sehat. Penyakit lain belum dikenali dan dapat salah terklasifikasi.
+          </div>
+
+          {% if show_edukasi_link %}
+          <div class="small mb-3 p-2 rounded" style="background:#f7faf8;border:1px solid #e3ece6;">
+            Gejala di foto tidak cocok? Mungkin penyakit lain yang belum dikenali.
+            <a href="{% url 'core:penyakit_lain' %}">Lihat daftar penyakit lain (edukasi)</a>.
+            Hubungi penyuluh pertanian setempat.
+          </div>
+          {% endif %}
+
           <hr>
           <h6 class="fw-semibold">Umpan balik</h6>
           {% if feedback_existing %}

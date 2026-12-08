@@ -22,6 +22,7 @@ from .services import (
     user_owns_prediction,
     validate_and_clean_upload,
 )
+from .constants import MODEL_LABEL_IDS
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +30,11 @@ FOTO_FIELDS = {1: "foto_1", 2: "foto_2", 3: "foto_3"}
 
 
 def _penyakit_map():
-    return {p.label_id: p for p in Penyakit.objects.filter(label_id__in=[0, 1, 2, 3, 4, 5, 7])}
+    return {p.label_id: p for p in Penyakit.objects.filter(dimodelkan=True, label_id__in=list(MODEL_LABEL_IDS))}
+
+
+def _edukasi_penyakit_list():
+    return list(Penyakit.objects.filter(dimodelkan=False).order_by("label_id"))
 
 
 def _delete_uploaded_file(field):
@@ -95,6 +100,7 @@ def _photo_result_payload(pf):
 
 
 def home(request):
+    model_penyakit = list(Penyakit.objects.filter(dimodelkan=True).order_by("label_id"))
     context = {
         "features": [
             {"title": "Unggah 3 Foto", "desc": "Ambil foto area gejala, seluruh daun, dan sisi lain dari tanaman yang sama."},
@@ -106,15 +112,8 @@ def home(request):
             "Unggah ketiga foto melalui sistem SIPADI.",
             "Lihat hasil identifikasi awal, top-3, dan saran umum.",
         ],
-        "categories": [
-            ("0", "Padi sehat"),
-            ("1", "Hawar daun bakteri"),
-            ("2", "Bercak cokelat"),
-            ("3", "Hawar pelepah"),
-            ("4", "Tungro"),
-            ("5", "Bercak cokelat sempit"),
-            ("7", "Blas (daun)"),
-        ],
+        "categories": [(str(p.label_id), p.nama) for p in model_penyakit],
+        "model_count": len([p for p in model_penyakit if p.label_id != 0]),
     }
     return render(request, "core/home.html", context)
 
@@ -331,6 +330,7 @@ def hasil(request, pk):
         "ood_reasons": pred.ood_reasons or [],
         "needs_retake": bool(meta.get("needs_retake")),
         "inconsistent": bool(meta.get("inconsistent")),
+        "show_edukasi_link": bool(meta.get("needs_retake") or meta.get("inconsistent") or pred.status == "tidak_yakin"),
     }
     return render(request, "core/hasil.html", context)
 
@@ -370,6 +370,10 @@ def riwayat(request):
             "photos": _photo_items(p),
         })
     return render(request, "core/riwayat.html", {"items": items})
+
+
+def penyakit_lain(request):
+    return render(request, "core/penyakit_lain.html", {"items": _edukasi_penyakit_list()})
 
 
 @require_POST
