@@ -1,0 +1,178 @@
+{% extends "core/base.html" %}
+
+{% block title %}Unggah 3 Foto - SIPADI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container" style="max-width: 1040px;">
+    <div class="text-center mb-4">
+      <div class="eyebrow mb-2">Identifikasi</div>
+      <h1 class="fw-bold mb-2">Unggah Foto Daun Padi</h1>
+      <p class="text-secondary">Unggah 3 foto dari tanaman yang sama: area gejala/sebaran gejala, daun padi secara keseluruhan, dan batang padi area gejala/sebaran gejala. Foto bisa diambil dari kamera atau galeri perangkat. Sistem akan menggabungkan hasil ketiganya.</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="upload-form" id="multifotoForm">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="hero-card h-100">
+            <div class="hero-card-inner">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <div class="fw-semibold"><span class="code-badge">1</span> Area gejala</div>
+                  <div class="small text-secondary">Ambil foto pada area gejala atau sebaran gejala.</div>
+                </div>
+                <span class="badge text-bg-light" id="status1">Belum dipilih</span>
+              </div>
+              <div class="slot-preview" id="previewBox1">
+                <div class="preview-empty" id="previewEmpty1">
+                  <i class="bi bi-image fs-2 mb-1"></i>
+                  <div class="small">Belum ada foto</div>
+                </div>
+                <img src="" alt="Preview foto 1" class="preview-img d-none" id="previewImg1">
+              </div>
+              <label class="btn btn-outline-brand w-100 mb-0 mt-3" for="foto1Input">
+                <i class="bi bi-camera me-1"></i> Pilih / Ambil Foto 1
+              </label>
+              <input type="file" name="foto_1" id="foto1Input" accept="image/jpeg,image/png,image/webp" class="d-none" required>
+              <div class="small text-muted mt-2" id="fileName1">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
+              {% if form.foto_1.errors %}<div class="small text-danger mt-1">{{ form.foto_1.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="hero-card h-100">
+            <div class="hero-card-inner">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <div class="fw-semibold"><span class="code-badge">2</span> Daun keseluruhan</div>
+                  <div class="small text-secondary">Ambil foto pada daun padi secara keseluruhan.</div>
+                </div>
+                <span class="badge text-bg-light" id="status2">Belum dipilih</span>
+              </div>
+              <div class="slot-preview" id="previewBox2">
+                <div class="preview-empty" id="previewEmpty2">
+                  <i class="bi bi-image fs-2 mb-1"></i>
+                  <div class="small">Belum ada foto</div>
+                </div>
+                <img src="" alt="Preview foto 2" class="preview-img d-none" id="previewImg2">
+              </div>
+              <label class="btn btn-outline-brand w-100 mb-0 mt-3" for="foto2Input">
+                <i class="bi bi-camera me-1"></i> Pilih / Ambil Foto 2
+              </label>
+              <input type="file" name="foto_2" id="foto2Input" accept="image/jpeg,image/png,image/webp" class="d-none" required>
+              <div class="small text-muted mt-2" id="fileName2">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
+              {% if form.foto_2.errors %}<div class="small text-danger mt-1">{{ form.foto_2.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="hero-card h-100">
+            <div class="hero-card-inner">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <div class="fw-semibold"><span class="code-badge">3</span> Batang area gejala</div>
+                  <div class="small text-secondary">Ambil foto pada batang padi area gejala atau sebaran gejala.</div>
+                </div>
+                <span class="badge text-bg-light" id="status3">Belum dipilih</span>
+              </div>
+              <div class="slot-preview" id="previewBox3">
+                <div class="preview-empty" id="previewEmpty3">
+                  <i class="bi bi-image fs-2 mb-1"></i>
+                  <div class="small">Belum ada foto</div>
+                </div>
+                <img src="" alt="Preview foto 3" class="preview-img d-none" id="previewImg3">
+              </div>
+              <label class="btn btn-outline-brand w-100 mb-0 mt-3" for="foto3Input">
+                <i class="bi bi-camera me-1"></i> Pilih / Ambil Foto 3
+              </label>
+              <input type="file" name="foto_3" id="foto3Input" accept="image/jpeg,image/png,image/webp" class="d-none" required>
+              <div class="small text-muted mt-2" id="fileName3">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
+              {% if form.foto_3.errors %}<div class="small text-danger mt-1">{{ form.foto_3.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mt-4">
+        <div class="small text-muted">Format JPG, PNG, atau WebP. Maks {{ max_mb }}MB per foto. Bisa ambil dari kamera atau galeri. EXIF/GPS dihapus saat disimpan.</div>
+        <button type="submit" class="btn btn-brand px-4" id="submitBtn" disabled>
+          <i class="bi bi-search me-1"></i> Proses 3 Foto
+        </button>
+      </div>
+
+      {% if error %}
+      <div class="alert alert-danger py-2 px-3 mt-3 mb-0 small">{{ error }}</div>
+      {% endif %}
+    </form>
+
+    <div class="hero-card mt-4">
+      <div class="hero-card-inner">
+        <div class="small text-secondary">
+          <div class="fw-semibold mb-1"><i class="bi bi-camera me-1 text-brand"></i>Tips foto</div>
+          <ul class="mb-0 ps-3">
+            <li>Foto 1: ambil area gejala atau sebaran gejala. Foto 2: ambil daun padi secara keseluruhan. Foto 3: ambil batang padi area gejala atau sebaran gejala (dari tanaman yang sama).</li>
+            <li>Setiap foto bisa diambil langsung dari kamera atau dipilih dari galeri perangkat.</li>
+            <li>Pastikan cahaya cukup dan fokus tajam; hindari blur dan bayangan berat.</li>
+            <li>Gunakan latar sederhana dan jangan unggah foto yang sama lebih dari sekali.</li>
+          </ul>
+        </div>
+        <div class="disclaimer-inline mt-3">
+          <i class="bi bi-shield-exclamation text-warning me-1"></i>
+          Hasil bersifat identifikasi awal, bukan diagnosis pasti. Model tidak mendeteksi gambar non-padi; gunakan foto daun padi yang jelas. Konfirmasi ke penyuluh/ahli pertanian bila diperlukan.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const slots = [
+    { input: 'foto1Input', img: 'previewImg1', empty: 'previewEmpty1', status: 'status1', name: 'fileName1' },
+    { input: 'foto2Input', img: 'previewImg2', empty: 'previewEmpty2', status: 'status2', name: 'fileName2' },
+    { input: 'foto3Input', img: 'previewImg3', empty: 'previewEmpty3', status: 'status3', name: 'fileName3' },
+  ];
+  const submitBtn = document.getElementById('submitBtn');
+
+  function refreshSubmit() {
+    const count = slots.filter((slot) => {
+      const input = document.getElementById(slot.input);
+      return input && input.files && input.files.length > 0;
+    }).length;
+    if (submitBtn) submitBtn.disabled = count < 3;
+  }
+
+  slots.forEach((slot) => {
+    const input = document.getElementById(slot.input);
+    const img = document.getElementById(slot.img);
+    const empty = document.getElementById(slot.empty);
+    const status = document.getElementById(slot.status);
+    const name = document.getElementById(slot.name);
+    if (!input) return;
+    input.addEventListener('change', (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        img.classList.add('d-none');
+        img.removeAttribute('src');
+        if (empty) empty.classList.remove('d-none');
+        if (status) { status.textContent = 'Belum dipilih'; status.className = 'badge text-bg-light'; }
+        if (name) name.textContent = 'Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.';
+        refreshSubmit();
+        return;
+      }
+      if (name) name.textContent = file.name;
+      if (file.type && file.type.startsWith('image/')) {
+        img.src = URL.createObjectURL(file);
+        img.classList.remove('d-none');
+        if (empty) empty.classList.add('d-none');
+        if (status) { status.textContent = 'Siap'; status.className = 'badge text-bg-success'; }
+      } else {
+        if (status) { status.textContent = 'Bukan gambar'; status.className = 'badge text-bg-danger'; }
+      }
+      refreshSubmit();
+    });
+  });
+</script>
+{% endblock %}

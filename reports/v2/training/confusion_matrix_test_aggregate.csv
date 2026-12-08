@@ -1,0 +1,8 @@
+actual\pred,0-Padi sehat,1-Hawar daun bakteri (Bacterial Leaf Blight),2-Bercak cokelat (Brown Spot),3-Hawar pelepah (Sheath Blight),4-Tungro,5-Bercak cokelat sempit (Narrow Brown Leaf Spot),7-Blas (Leaf Blast)
+0-Padi sehat,24,0,0,1,1,2,2
+1-Hawar daun bakteri (Bacterial Leaf Blight),0,30,1,0,2,0,0
+2-Bercak cokelat (Brown Spot),0,0,28,0,0,2,0
+3-Hawar pelepah (Sheath Blight),0,0,0,30,1,1,1
+4-Tungro,0,9,1,1,20,0,2
+5-Bercak cokelat sempit (Narrow Brown Leaf Spot),2,1,0,2,0,21,4
+7-Blas (Leaf Blast),2,1,0,0,1,5,21

@@ -1,0 +1,237 @@
+REQUIREMENTS TEKNIS - SIPADI
+(Sistem Identifikasi Penyakit Daun Padi - Revisi Kebutuhan)
+Versi dokumen: 2.2-draft
+Tanggal revisi: 2026-12-04 (alur multifoto)
+Status: Draft analisis kebutuhan (disinkronkan dengan implementasi aktual; sebagian belum diverifikasi)
+
+CATATAN SINKRONISASI MULTIFOTO (2026-12-04):
+- Alur identifikasi berubah menjadi **3 foto wajib** per prediksi: area gejala, seluruh daun/pelepah, dan sisi lain.
+- Hasil per foto disimpan di `PrediksiFoto`; hasil gabungan disimpan di `Prediksi` (migrasi `core.0004`).
+- Penggabungan memakai rata-rata probabilitas softmax berbobot sama. Kurang dari 2 foto valid -> perlu foto ulang; label teratas berbeda di atas LOW -> tidak konsisten.
+- Data lama 1 foto tetap kompatibel melalui `Prediksi.gambar` dan fallback field `image`; belum ada klaim kenaikan akurasi multifoto.
+
+CATATAN SINKRONISASI (2026-12-02, termasuk audit Savar):
+- Dasar: `docs/AUDIT_STATUS_20261202.md`, `reports/audit_savar.md`, dan keputusan di `docs/KEPUTUSAN_DAN_TERBUKA.md`.
+- Audit Savar 2026-12-02: 3150 file lokal valid JPEG/RGB 300x300 tanpa EXIF; 3147 MD5 unik; estimasi unik T=6 2293. Selisih 605 vs 2545 tidak searah (bukan augmentasi sederhana); penyebab pasti TIDAK DAPAT DIPASTIKAN tanpa manifest resmi.
+- Keputusan final: model memiliki 7 kelas terlatih (0,1,2,3,4,5,7). Label 6 "Gambar tidak sesuai / gejala tidak dikenali" adalah STATUS HASIL dari gerbang OOD + ambang keyakinan, bukan kelas terlatih.
+- Ambang operasional mengikuti implementasi: HIGH 0,75 / LOW 0,50, configurable.
+- Format upload mengikuti implementasi: JPEG/PNG/WEBP, maks 5 MB, maks 20 MP.
+- Arsitektur aktif: MobileNetV3-Small (PyTorch, klasifikasi). Artefak lama K1-K4/EfficientNet/U-Net notebook ditandai DEPRECATED di dokumen.
+
+1. TUJUAN DOKUMEN
+Dokumen ini mendefinisikan kebutuhan teknis implementasi SIPADI pasca perubahan ruang lingkup: dari identifikasi blas K1-K4 menjadi identifikasi awal penyakit daun padi 8 label. Dokumen ini menjadi acuan untuk Fase 2-5 (data, model, aplikasi, pengujian).
+
+1.1 Perubahan Utama dari Versi Lama
+- [CHG-SCOPE] Ruang lingkup: identifikasi penyakit blas daun/batang/leher malai -> identifikasi awal beberapa penyakit padi dari foto daun.
+- [CHG-LABEL] Label: K1-K4 (+bukan_blas) -> 8 label (0-7) dengan nomor tetap. Label 6 adalah status hasil OOD/ambang, bukan kelas terlatih.
+- [CHG-DATA] Dataset lama 6 folder blas perlu dipetakan ulang/diganti; ditambah sumber publik terverifikasi lisensi.
+- [CHG-AI] Arsitektur AI: transfer learning klasifikasi gambar PyTorch (MobileNetV3-Small aktif; EfficientNet-B0/ResNet-50 kandidat pembanding). U-Net tidak dipakai untuk klasifikasi.
+- [CHG-METRIC] Target metrik kuantitatif: baseline 7 kelas ada (test acc 0.7671, macro-F1 0.7556, seed43); target produksi TBD.
+- [CHG-RISK] Ditambah risiko domain shift (Bangladesh vs Indonesia) dan mitigasi.
+
+2. RUANG LINGKUP
+
+2.1 Dalam Cakupan (MVP target)
+- Identifikasi awal dari foto daun padi.
+- Klasifikasi 7 kelas terlatih + status label 6 via OOD/ambang, confidence, top-3 kemungkinan, penanganan hasil tidak pasti.
+- Informasi penyakit per kelas: gejala, penyebab, pencegahan umum, kapan menghubungi penyuluh.
+- Admin mengelola konten informasi penyakit/saran.
+- Riwayat identifikasi dan umpan balik.
+
+2.2 Di Luar Cakupan
+- Diagnosis pasti penyakit.
+- Rekomendasi dosis atau pestisida spesifik.
+- Identifikasi batang/leher malai (K3/K4 versi lama) - pengembangan lanjutan.
+- Segmentasi tingkat keparahan/U-Net - pengembangan lanjutan opsional.
+- Melatih label 6 sebagai kelas model (ditunda sampai data/keputusan tersedia).
+
+2.3 Prinsip
+- Hasil adalah identifikasi awal, bukan diagnosis pasti.
+- Informasi penanganan bersifat umum dan mengarahkan ke penyuluh/ahli pertanian.
+- Pengguna: petani, admin, penyuluh/ahli pertanian.
+
+3. KEBUTUHAN FUNGSIONAL (FR)
+
+| ID | Kebutuhan | Prioritas | Status | Catatan Perubahan / Bukti |
+|---|---|---|---|---|
+| FR-01 | Sistem menampilkan halaman beranda, tujuan, disclaimer, dan petunjuk foto daun. | MVP | [SEBAGIAN] | `core/templates/core/home.html` ada; konten perlu review akhir. |
+| FR-02 | Pengguna dapat mengunggah **3 foto** daun padi dari tanaman yang sama (JPEG/PNG/WEBP). | MVP | [TERPENUHI] | `IdentifikasiForm` field `foto_1..foto_3`; fallback `image` untuk kompatibilitas test/data lama. UI `identifikasi.html`. |
+| FR-03 | Sistem memvalidasi format, MIME, ukuran, kelayakan gambar, dan foto duplikat server-side untuk setiap unggahan. | MVP | [TERPENUHI] | `core/services.py`: JPEG/PNG/WEBP, maks 5 MB/foto, maks 20 MP, cek MIME/format nyata, hash SHA-256 antar slot. |
+| FR-04 | Sistem memproses setiap foto dengan model klasifikasi 7 kelas terlatih, lalu menggabungkan probabilitas; label 6 ditentukan OOD/ambang. | MVP | [TERPENUHI/SEBAGIAN] | `ml/predict.py`, `ml/ood.py`, `ml/multifoto.py`; rata-rata probabilitas tanpa bobot kualitas. Label 6 bukan kelas terlatih. |
+| FR-05 | Sistem menampilkan hasil per foto dan hasil gabungan: label penyakit/kondisi, confidence, top-3 kemungkinan, dan disclaimer. | MVP | [TERPENUHI] | `core/templates/core/hasil.html`, `core/views.py`, `PrediksiFoto`. |
+| FR-06 | Sistem menampilkan informasi penyakit per kelas (gejala, penyebab, pencegahan umum, kapan hubungi penyuluh). | MVP | [SEBAGIAN] | Model `Penyakit` + seed/admin ada; konten perlu verifikasi pakar. |
+| FR-07 | Jika confidence rendah, OOD terdeteksi, kualitas gambar tidak layak, <2 foto valid, atau hasil antar foto tidak konsisten, sistem menampilkan status tidak pasti/perlu foto ulang dan saran konsultasi. | MVP | [TERPENUHI] | HIGH 0,75 / LOW 0,50 configurable; OOD gate di `ml/ood.py`; `analysis_meta.needs_retake/inconsistent`. |
+| FR-08 | Sistem menyediakan informasi penanganan umum tanpa dosis/pestisida spesifik. | MVP | [SEBAGIAN] | Field konten ada; perlu audit konten pakar. |
+| FR-09 | Admin dapat login dan mengelola konten informasi penyakit/saran tindak lanjut. | MVP | [TERPENUHI] | `core/admin.py`, Django admin; inline `PrediksiFoto`. |
+| FR-10 | Sistem dapat menyimpan riwayat identifikasi 3 foto + hasil gabungan, dan tetap menampilkan data lama 1 foto. | Opsional | [TERPENUHI] | `Prediksi`, `PrediksiFoto`, `riwayat`, `hapus_prediksi`, `UmpanBalik`; migrasi aditif 0004. |
+| FR-11 | Sistem menangani error upload/inferensi dengan pesan ramah pengguna dan logging. | MVP | [TERPENUHI] | `core/services.py`, `core/views.py`, logging Django. |
+| FR-12 | Sistem menyediakan mekanisme konfigurasi ambang confidence, OOD, dan path artefak model. | MVP | [TERPENUHI] | `config/settings.py` env: `SIPADI_CONF_HIGH`, `SIPADI_CONF_LOW`, `SIPADI_MODEL_PATH`, `SIPADI_OOD_*`. |
+
+4. KEBUTUHAN NONFUNGSIONAL (NFR)
+
+| ID | Kebutuhan | Target | Status | Catatan |
+|---|---|---|---|---|
+| NFR-01 | Usability: UI sederhana, mobile-friendly, instruksi foto jelas. | MVP | [SEBAGIAN] | Template Bootstrap ada; uji browser/mobile belum. |
+| NFR-02 | Performa inferensi: waktu respons wajar pada kondisi normal. | TBD (baseline setelah uji) | [BELUM] | Belum ada benchmark formal. |
+| NFR-03 | Compatibility: browser modern desktop/mobile. | MVP | [BELUM] | Belum diuji. |
+| NFR-04 | Security: validasi upload, CSRF aktif, auth admin, secret via env, no stack trace di production. | MVP | [SEBAGIAN] | `DEBUG` default False; `DJANGO_SECRET_KEY` wajib env saat DEBUG=False; cookie secure/nosniff/X-Frame-Options; deploy HTTPS/proxy belum diuji. |
+| NFR-05 | Reliability: error handling dan logging upload/inferensi. | MVP | [SEBAGIAN] | Ada; perlu uji ulang pasca-OOD. |
+| NFR-06 | Maintainability: struktur modular Django, kode dapat diuji. | MVP | [SEBAGIAN] | Struktur modular ada; coverage belum lengkap. |
+| NFR-07 | Model evaluation: akurasi, precision, recall, F1 per kelas, confusion matrix pada test set terpisah. | Wajib sebelum rilis model | [SEBAGIAN] | Ada untuk 7 kelas (`reports/evaluasi_model.md`); belum 8 kelas terlatih. |
+| NFR-08 | Data governance: sumber/lisensi dataset tercatat, data sensitif tidak diekspos. | MVP | [SEBAGIAN] | Sumber tercatat; lisensi semua TBD. |
+| NFR-09 | Explainability sederhana: tampilkan top-k dan confidence; jangan klaim diagnosis pasti. | MVP | [TERPENUHI] | Top-3, confidence, disclaimer, status tidak yakin/label 6. |
+
+5. KEBUTUHAN DATA (DR)
+
+| ID | Kebutuhan | Status | Catatan |
+|---|---|---|---|
+| DR-01 | Label target 8 label (0-7) dengan nomor tetap. Label 6 adalah status hasil OOD/ambang, bukan kelas terlatih saat ini. | [SEBAGIAN] | Dokumen/kode konsisten; model terlatih 7 kelas. |
+| DR-02 | Struktur dataset: `dataset/{train,val,test}/{0..7}/` atau manifest CSV setara; split stratified 70/15/15. | [SEBAGIAN] | Struktur ada; total 500 terpilih (50/11/10-11 per label 0-5,7), label 6 kosong. |
+| DR-03 | Pemeriksaan kualitas: duplikat, near-duplicate, gambar rusak, format tidak layak, kebocoran split. | [TERPENUHI/SEBAGIAN] | MD5+phash, leakage PASS; 81 grup lintas label dan 4 pasangan NBS vs Normal (d<=4) butuh tinjauan manual; audit Savar menemukan 1 grup Sheath terindikasi bocor lintas split pada T=6; 4 pasangan kuat NBS vs Normal tidak termasuk 227 gambar terpilih. |
+| DR-04 | Pencatatan sumber dan lisensi per gambar/kelas. | [SEBAGIAN] | Mapping ada; semua lisensi TBD. |
+| DR-05 | Penanganan ketidakseimbangan kelas: augmentasi/weighting/sampling; dicatat di eksperimen. | [SEBAGIAN] | Augmentasi training ada; analisis ketidakseimbangan formal belum. |
+| DR-06 | Kelas 6 (status hasil) mencakup: bukan daun padi, foto buram/tidak layak, gejala luar daftar; subset UCI leaf smut kandidat contoh jika dilatih. | [SEBAGIAN] | OOD/kualitas menangani; data latih label 6 belum ada. |
+| DR-07 | Dataset lokal Lombok Tengah ditambahkan bila tersedia; dicatat sebagai data domain target. | [BELUM] | Belum ada. |
+| DR-08 | Dataset awal prototipe: sampel 500 gambar bersih (8 label target, alokasi disesuaikan aturan) untuk keterbatasan perangkat. | [SEBAGIAN] | 500 terpilih; 7 label terisi, label 6 kosong. |
+| DR-09 | Augmentasi bawaan dataset tidak dipakai saat sampling; augmentasi dilakukan saat pelatihan. Jika augmentasi asal dipakai, kelompok asal-augmentasi tidak boleh terpecah split. | [TERPENUHI/SEBAGIAN] | `prepare_dataset.py` default exclude augmented; group-split/leakage check. Gap: group-split saat ini identity-only, belum transform-aware; grup yang terhubung rotasi/flip dapat bocor (1 kasus Sheath T=6). |
+| DR-10 | Jangan membagikan kuota label kosong ke label lain. Label kosong harus diisi data valid sebelum copy final; `--allow-empty-labels` hanya uji alur. | [TERPENUHI] | Diterapkan di skrip; label 6 tetap kosong/ditunda. |
+
+5.1 Tabel Label Kelas Target
+| No | Label | Nama Inggris/Ilmiah | Sumber rencana | Status data/model |
+|---:|---|---|---|---|
+| 0 | Padi sehat | Healthy leaf | RiceLeafBD Sylhet/Dhaka; data lokal | Terlatih, data ada |
+| 1 | Hawar daun bakteri | Bacterial Leaf Blight | RiceLeafBD Sylhet/Dhaka | Terlatih, data ada |
+| 2 | Bercak cokelat | Brown Spot | RiceLeafBD Sylhet/Dhaka | Terlatih, data ada |
+| 3 | Hawar pelepah | Sheath Blight | RiceLeafBD Dhaka/Savar | Terlatih, data ada |
+| 4 | Tungro | Tungro | RiceLeafBD Dhaka/Savar, Sylhet/Dhaka | Terlatih, data ada |
+| 5 | Bercak cokelat sempit | Narrow Brown Leaf Spot | RiceLeafBD Dhaka/Savar | Terlatih, data ada |
+| 6 | Gambar tidak sesuai / gejala tidak dikenali | Out-of-scope / Unknown | OOD/ambang; UCI leaf smut kandidat jika dilatih | **Status hasil, bukan kelas terlatih; data 0** |
+| 7 | Blas | Leaf Blast | RiceLeafBD Dhaka/Savar; data lokal | Terlatih, data ada |
+
+5.2 Sumber Data Publik (perlu verifikasi lisensi)
+| Sumber | DOI/ID | Kelas relevan | Status lisensi | Catatan |
+|---|---|---|---|---|
+| Rice Leaf and Crop Disease Detection Dataset (Mendeley) | 10.17632/g7tcwvshff.1 | Kandidat: Healthy, BLB, Tungro, Rice Blast | **TBD** | Perlu verifikasi manual. |
+| RiceLeafBD Dhaka/Savar (Mendeley Data) | 10.17632/sjkptpgv79.1 | Blast, Narrow Brown Spot, Sheath Blight, Tungro, Normal Leaf | **TBD** | 3150 file lokal (JPEG 300x300 tanpa EXIF) vs 2545 halaman; 3147 MD5 unik; estimasi unik T=6 2293; selisih 605 tidak searah, bukan augmentasi sederhana; penyebab pasti TIDAK DAPAT DIPASTIKAN. Lihat `reports/audit_savar.md`. |
+| RiceLeafBD Sylhet/Dhaka (Mendeley Data) | 10.17632/kx9rx8p2mz.1 | Healthy, Bacterial Leaf Blight, Brown Spot, Tungro | **TBD** | Perlu verifikasi manual. |
+| UCI Rice Leaf Diseases | id 486 | Leaf smut -> kandidat contoh label 6 | **TBD** | Hanya relevan jika label 6 dilatih. |
+
+5.3 Pemetaan Dataset Lama -> Baru
+| Sumber Lama | Label Lama | Arah Baru | Catatan |
+|---|---|---|---|
+| `data-gambar/daun sehat` (labels.csv lama) | K1_daun_sehat | 0 | Folder lama TIDAK DITEMUKAN di workspace saat ini. |
+| `data-gambar/daun gejala blas` | K2_daun_gejala_blas | 7 | Folder lama TIDAK DITEMUKAN. |
+| `data-gambar/batang mulai sehat`, `batang sehat` | K3 | Luar cakupan | Folder lama TIDAK DITEMUKAN. |
+| `data-gambar/batan mulai amblas` | K4 | Luar cakupan | Folder lama TIDAK DITEMUKAN. |
+| `data-gambar/bukan penyakit blas` | bukan_blas | 6 (kandidat) | Folder lama TIDAK DITEMUKAN. |
+| `data-gambar/Bacterial Leaf Blight` | - | 1 | Terpakai. |
+| `data-gambar/Healthy _leaf` | - | 0 | Terpakai; ada duplikat lintas label sumber. |
+| `data-gambar/Rice Blast` | - | 7 | Terpakai. |
+| `data-gambar/Tungro` | - | 4 | Terpakai. |
+| `data-gambar/Rice` | - | **TBD - perlu verifikasi** | 1328 file; belum dipetakan. |
+
+5.4 Risiko Data dan Mitigasi
+| Risiko | Dampak | Mitigasi |
+|---|---|---|
+| Domain shift (data Bangladesh vs padi Indonesia/Lombok Tengah) | Akurasi turun di lapangan | Tambah data lokal, evaluasi terpisah data lokal, augmentasi realistis, catat batasan |
+| Ketidakseimbangan kelas | Bias ke kelas mayoritas | Stratified split, class weight/sampling, augmentasi terkontrol |
+| Label noise/sumber campuran | Model belajar pola salah | Verifikasi sampel, catat sumber/lisensi, tinjau 81 grup duplikat lintas label |
+| Label 6 hanya OOD | Tidak setara kelas terlatih; bisa false reject/accept | Kalibrasi OOD, uji gambar OOD nyata, pertimbangkan data label 6 bila perlu |
+| Kebocoran split/duplikat | Metrik terlalu optimistis | Pemeriksaan hash/near-duplicate, group-aware split; materialisasi PASS |
+
+6. KEPUTUSAN ARSITEKTUR AI (AR)
+
+| ID | Keputusan | Status | Catatan |
+|---|---|---|---|
+| AR-01 | Klasifikasi gambar menggunakan backbone klasifikasi PyTorch dengan transfer learning ImageNet. | [TERPENUHI/SEBAGIAN] | Aktif: **MobileNetV3-Small**. EfficientNet-B0/ResNet-50 belum dibandingkan pada pipeline baru. |
+| AR-02 | Pemilihan model akhir berdasarkan perbandingan hasil uji pada test set terpisah. | [SEBAGIAN] | Seed 42/43/44 dibandingkan; belum pembanding backbone lain. |
+| AR-03 | U-Net tidak dipakai untuk klasifikasi karena U-Net adalah model segmentasi dan dataset tidak memiliki mask. | [TERPENUHI] | Notebook/artefak U-Net/EfficientNet lama ditandai DEPRECATED. |
+| AR-04 | Ambang kepercayaan operasional mengikuti implementasi: **HIGH 0,75 / LOW 0,50**, configurable. Hasil menjadi tidak yakin/label 6 jika confidence rendah, OOD terdeteksi, atau kualitas gambar tidak layak. | [TERPENUHI] | `config/settings.py`, `ml/ood.py`, `core/services.py`. |
+| AR-05 | Output inferensi menyertakan label, confidence, top-3, flag/status uncertain, alasan OOD/kualitas, dan disclaimer; hasil gabungan menyimpan detail per foto. | [TERPENUHI] | `Prediksi.ood_reasons`, `analysis_meta`, `PrediksiFoto`, UI hasil. |
+| AR-06 | Target metrik kuantitatif: baseline 7 kelas ada; target produksi TBD. Jangan mengarang angka akurasi. | [SEBAGIAN] | Test seed43: acc 0.7671, macro-F1 0.7556. |
+| AR-07 | Gabungkan 3 foto dengan rata-rata probabilitas softmax berbobot sama; validasi minimal 2 foto; tandai tidak konsisten bila label teratas foto valid berbeda di atas LOW. | [TERPENUHI] | `ml/multifoto.py`; bobot kualitas belum dipakai. |
+
+7. KOMPONEN TEKNIS (AKTUAL/RENCANA)
+
+7.1 Backend Web (Django)
+- Django 5.x (terpasang di venv proyek).
+- App `core`: beranda, petunjuk foto, unggah, hasil, riwayat, feedback, admin.
+- Service inferensi: `core/services.py`, `core/ml_loader.py`, `ml/predict.py`, `ml/ood.py`.
+
+7.2 AI/ML (PyTorch)
+- torch, torchvision, Pillow, numpy, scikit-learn, pandas.
+- imagehash (+ PyWavelets) untuk deduplikasi perceptual dataset.
+- matplotlib/seaborn untuk evaluasi (dev/training only).
+- Artefak aktif: `models/best_model.pth`, `models/class_names.json`, `models/ood_calibration.json`, laporan evaluasi.
+
+7.3 Frontend
+- Django Templates + Bootstrap 5 + HTML/CSS/JS vanilla.
+- Tampilan unggah: 3 slot foto dengan preview, status pemilihan, dan tombol proses aktif setelah 3 foto dipilih.
+- Tampilan hasil: detail per foto (top-1, confidence, dipakai/tidak), label gabungan, confidence, top-3, status tidak pasti/label 6, alasan kualitas/OOD, disclaimer.
+
+7.3A Dependensi ML yang terpasang (lock aktual, Tahap 3 - 2026-12-01, CPU)
+- torch==2.15.0+cpu
+- torchvision==0.29.2+cpu
+- numpy==2.5.5
+- pandas==3.1.2
+- scikit-learn==1.9.1
+- matplotlib==3.11.2
+- pillow==12.2.0
+- imagehash==4.3.2
+- PyWavelets==1.9.0
+
+Catatan: environment CPU-only; bobot pretrained MobileNetV3-Small perlu cache lokal/akses unduh sekali.
+
+7.4 Database & Storage
+- SQLite untuk pengembangan (`db.sqlite3`).
+- Media file terpisah dari DB; DB simpan path/metadata/hasil/prediksi.
+- MySQL 8.0+ ditinjau untuk deployment.
+
+7.5 Artefak Lama (DEPRECATED)
+- `artifacts/labels.json`, `artifacts/sipadi_efficientnet_b0*.pt` - scope lama K1-K4/bukan_blas, EfficientNet.
+- `notebooks/sipadi_blas_training.ipynb` - notebook EfficientNet K1-K4 lama.
+- `src/predict.py` - service inferensi lama; alur utama Django memakai `core/ml_loader.py` + `ml/predict.py`.
+
+8. KONFIGURASI & LINGKUNGAN (AKTUAL)
+- Env: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `SIPADI_MODEL_PATH`, `SIPADI_TORCH_THREADS`.
+- Threshold: `SIPADI_CONF_HIGH` (default 0.75), `SIPADI_CONF_LOW` (default 0.50).
+- OOD: `SIPADI_OOD_ENABLED` (default True), `SIPADI_OOD_CALIBRATION_PATH`.
+- Upload: 3 foto wajib, JPEG/PNG/WEBP, `SIPADI_MAX_UPLOAD_BYTES` default 5 MB **per foto**, `SIPADI_MAX_IMAGE_PIXELS` default 20.000.000, MIME check, nama disanitasi, hash SHA-256 antar slot.
+- Batas request: `DATA_UPLOAD_MAX_MEMORY_SIZE` 20 MB dan `FILE_UPLOAD_MAX_MEMORY_SIZE` 6 MB di `config/settings.py`.
+- Model artifact besar tidak di-commit; gunakan storage/LFS sesuai kebijakan repo.
+
+9. KEAMANAN
+- Validasi upload server-side.
+- CSRF Django aktif.
+- Auth admin dan permission.
+- Secret via env, tidak hardcode.
+- **Hardening dasar selesai (D5):** `DEBUG` default False; `DJANGO_SECRET_KEY` wajib env saat DEBUG=False; `.env.example`; cookie secure/nosniff/X-Frame-Options.
+- **Masih perlu untuk produksi:** `ALLOWED_HOSTS`/`CSRF_TRUSTED_ORIGINS` domain nyata, HTTPS/proxy/HSTS, serta penyajian static/media. `runserver` tidak menyajikan static/media saat DEBUG=False; `--insecure` hanya demo; cookie Secure membuat login admin via HTTP gagal.
+
+10. PENGUJIAN & KRITERIA PENERIMAAN
+- Unit/integrasi: upload 3 foto, validasi duplikat/format/ukuran, inferensi gabungan, threshold, OOD/label 6, retake, inconsistent, tampilan hasil, riwayat, CRUD admin. Status: **23 test Django, OK (2026-12-04; 0 gagal/error)**, termasuk 13 test lama dan 10 test multifoto.
+- Evaluasi model: test set terpisah, confusion matrix, classification report. Status: **ada untuk 7 kelas**.
+- UAT dengan sampel pengguna/pakar; review konten oleh penyuluh/ahli. Status: **belum**.
+- Kriteria kuantitatif model: baseline ada; target produksi TBD.
+
+11. BATASAN, ASUMSI, DAN PERTANYAAN TERBUKA
+- Batasan: identifikasi awal foto daun dengan gejala terlihat jelas; bukan diagnosis pasti; tanpa dosis/pestisida spesifik; K3/K4 lama di luar cakupan; label 6 adalah status hasil OOD/ambang, bukan kelas terlatih.
+- Asumsi: dataset publik dapat digunakan sesuai lisensi setelah verifikasi; data lokal Lombok Tengah tersedia sebagian/bertahap (opsional).
+- Keputusan dicatat:
+  - D1: `data-gambar/Rice` tetap TBD/EXCLUDE sampai verifikasi visual manual.
+  - D2: Riwayat lama K1-K4: arsip read-only (tidak dimigrasikan ke label baru).
+  - D3: Upload mengikuti implementasi: JPEG/PNG/WEBP, maks 5 MB, resize server-side; target performa TBD.
+  - D4: Lombok Tengah opsional; target volume per kelas ditetapkan setelah evaluasi/keputusan.
+  - D5 (2026-12-02): Model 7 kelas terlatih (0,1,2,3,4,5,7); label 6 = status hasil OOD/ambang, bukan kelas terlatih.
+  - D6 (2026-12-02): Ambang operasional HIGH 0,75 / LOW 0,50, configurable.
+  - D7 (2026-12-02): Audit Savar memakai T=6 sebagai ambang konservatif untuk laporan/group-split; T=10 over-merge dan tidak dipakai untuk klaim. Rekomendasi transform-aware + burst grouping belum diimplementasikan.
+  - D8 (2026-12-04): Identifikasi memakai 3 foto wajib. Gabungan = rata-rata probabilitas softmax berbobot sama; <2 valid = perlu foto ulang; label teratas berbeda di atas LOW = tidak konsisten. Data lama 1 foto tetap kompatibel. Belum ada klaim kenaikan akurasi.
+- Pertanyaan terbuka:
+  - P1: Hasil verifikasi visual `data-gambar/Rice` (EXCLUDE/kandidat 0/kandidat 6)?
+  - P2: Apakah label 6 akan dilatih sebagai kelas model? Jika ya, sumber datanya apa?
+  - P3: Status lisensi manual untuk 10.17632/g7tcwvshff.1, sjkptpgv79.1, kx9rx8p2mz.1, UCI 486?
+  - P4: Penjelasan selisih Savar 3150 vs 2545? Audit 2026-12-02 menunjukkan selisih tidak searah dan bukan augmentasi; perlu manifest/hash resmi tingkat file. Status: TIDAK DAPAT DIPASTIKAN dari data lokal.
+  - P5: Bagaimana menangani 81 grup duplikat MD5 lintas folder/label sumber dan 4 pasangan NBS vs Normal (Savar)?
+  - P6: Lokasi/keputusan arsip dataset lama 6 folder (K1-K4)?
+  - P7: Kebijakan Git/LFS untuk model dan artefak besar?
+  - P8: Penyajian static/media saat DEBUG=False dan mekanisme demo tunnel yang aman (tanpa mengklaim produksi siap)?

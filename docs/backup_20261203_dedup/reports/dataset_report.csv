@@ -1,0 +1,9 @@
+label,name,available_clean,target_scenario_a,selected,train,val,test,target_scenario_b_ideal
+0,Padi sehat,1753,71,71,50,11,10,62
+1,Hawar daun bakteri,587,72,72,50,11,11,62
+2,Bercak cokelat,347,71,71,50,11,10,62
+3,Hawar pelepah,600,72,72,50,11,11,63
+4,Tungro,1210,72,72,50,11,11,63
+5,Bercak cokelat sempit,465,71,71,50,11,10,62
+6,Gambar tidak sesuai / gejala tidak dikenali,0,0,0,0,0,0,63
+7,Blas,1289,71,71,50,11,10,63

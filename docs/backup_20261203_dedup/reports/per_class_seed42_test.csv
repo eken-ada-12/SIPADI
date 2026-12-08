@@ -1,0 +1,8 @@
+index,label_id,name,precision,recall,f1,support
+0,0,Padi sehat,0.8,0.8,0.8,10
+1,1,Hawar daun bakteri (Bacterial Leaf Blight),0.7777777777777778,0.6363636363636364,0.7,11
+2,2,Bercak cokelat (Brown Spot),0.8333333333333334,1.0,0.9090909090909091,10
+3,3,Hawar pelepah (Sheath Blight),0.7333333333333333,1.0,0.8461538461538461,11
+4,4,Tungro,0.6,0.2727272727272727,0.375,11
+5,5,Bercak cokelat sempit (Narrow Brown Leaf Spot),0.75,0.6,0.6666666666666666,10
+6,7,Blas (Leaf Blast),0.5,0.7,0.5833333333333334,10

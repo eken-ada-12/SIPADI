@@ -1,0 +1,32 @@
+{
+  "classes": [
+    "K1_daun_sehat",
+    "K2_daun_gejala_blas",
+    "K3_batang_leher_malai_sehat",
+    "K4_batang_leher_malai_gejala_blas",
+    "bukan_blas"
+  ],
+  "class_to_idx": {
+    "K1_daun_sehat": 0,
+    "K2_daun_gejala_blas": 1,
+    "K3_batang_leher_malai_sehat": 2,
+    "K4_batang_leher_malai_gejala_blas": 3,
+    "bukan_blas": 4
+  },
+  "idx_to_class": {
+    "0": "K1_daun_sehat",
+    "1": "K2_daun_gejala_blas",
+    "2": "K3_batang_leher_malai_sehat",
+    "3": "K4_batang_leher_malai_gejala_blas",
+    "4": "bukan_blas"
+  },
+  "healthy_labels": [
+    "K1_daun_sehat",
+    "K3_batang_leher_malai_sehat"
+  ],
+  "blas_labels": [
+    "K2_daun_gejala_blas",
+    "K4_batang_leher_malai_gejala_blas"
+  ],
+  "confidence_threshold": 0.6
+}

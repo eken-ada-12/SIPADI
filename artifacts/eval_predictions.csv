@@ -1,0 +1,6 @@
+filepath,true_label,pred_label,confidence,is_blas,pred_healthy,blas_pred_as_healthy
+data-gambar/bukan penyakit blas/1.jpg,bukan_blas,bukan_blas,0.2182428240776062,False,False,False
+data-gambar/daun sehat/3.jpg,K1_daun_sehat,K3_batang_leher_malai_sehat,0.22915469110012054,False,True,False
+data-gambar/daun amblas/1.jpg,K2_daun_gejala_blas,K3_batang_leher_malai_sehat,0.226554274559021,True,True,True
+data-gambar/batang mulai sehat/3.jpg,K3_batang_leher_malai_sehat,K4_batang_leher_malai_gejala_blas,0.2768001854419708,False,False,False
+data-gambar/batan mulai amblas/4.jpg,K4_batang_leher_malai_gejala_blas,K2_daun_gejala_blas,0.2357349991798401,True,False,False

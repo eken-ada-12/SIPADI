@@ -1,0 +1,50 @@
+{
+  "criterion": "val_macro_f1",
+  "seeds": {
+    "42": {
+      "model": "D:\\workshop\\SIPADI\\models\\v2\\seed42_best.pth",
+      "val": {
+        "accuracy": 0.6883116883116883,
+        "macro_f1": 0.6955060812203671,
+        "weighted_f1": 0.695506081220367
+      },
+      "test": {
+        "accuracy": 0.821917808219178,
+        "macro_f1": 0.8126575215066263,
+        "weighted_f1": 0.8128969051478949
+      },
+      "calibrated_threshold_val": 0.55
+    },
+    "43": {
+      "model": "D:\\workshop\\SIPADI\\models\\v2\\seed43_best.pth",
+      "val": {
+        "accuracy": 0.7272727272727273,
+        "macro_f1": 0.7147354741269548,
+        "weighted_f1": 0.7147354741269549
+      },
+      "test": {
+        "accuracy": 0.8082191780821918,
+        "macro_f1": 0.8102014944120207,
+        "weighted_f1": 0.8086135605962572
+      },
+      "calibrated_threshold_val": 0.8
+    },
+    "44": {
+      "model": "D:\\workshop\\SIPADI\\models\\v2\\seed44_best.pth",
+      "val": {
+        "accuracy": 0.6753246753246753,
+        "macro_f1": 0.6750529537008665,
+        "weighted_f1": 0.6750529537008666
+      },
+      "test": {
+        "accuracy": 0.7534246575342466,
+        "macro_f1": 0.7625237432883145,
+        "weighted_f1": 0.7645685498006188
+      },
+      "calibrated_threshold_val": 0.5
+    }
+  },
+  "best_seed": 43,
+  "best_val_macro_f1": 0.7147354741269548,
+  "best_test_macro_f1": 0.8102014944120207
+}

@@ -1,0 +1,133 @@
+{% extends "core/base.html" %}
+
+{% block title %}SIPADI - Identifikasi Penyakit Blas Padi{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container py-5 py-lg-6">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <div class="eyebrow mb-3"><i class="bi bi-stars me-1"></i> Aplikasi untuk Petani Padi</div>
+        <h1 class="display-5 fw-extrabold lh-sm mb-3">Kenali gejala <span class="text-brand">penyakit daun padi</span> lebih cepat dari foto.</h1>
+        <p class="lead text-secondary mb-4">SIPADI membantu identifikasi awal penyakit daun padi dari foto daun, menampilkan top-3 kemungkinan, confidence, dan saran umum tindak lanjut.</p>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <a href="{% url 'core:identifikasi' %}" class="btn btn-brand btn-lg px-4">Mulai Identifikasi</a>
+          <a href="#cara-kerja" class="btn btn-outline-brand btn-lg px-4">Lihat Cara Kerja</a>
+        </div>
+        <div class="d-flex flex-wrap gap-3 small text-secondary">
+          <div><i class="bi bi-check-circle-fill text-brand me-1"></i>Mudah digunakan</div>
+          <div><i class="bi bi-check-circle-fill text-brand me-1"></i>Berbasis gambar</div>
+          <div><i class="bi bi-check-circle-fill text-brand me-1"></i>Saran awal jelas</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge rounded-pill text-bg-light">Alur Identifikasi</span>
+              <span class="small text-muted">AI Klasifikasi Gambar</span>
+            </div>
+            <div class="upload-preview mb-3 hero-camera-preview">
+              <div class="hero-camera-visual" aria-hidden="true">
+                <span class="camera-badge"><i class="bi bi-camera-fill"></i></span>
+                <svg class="camera-illustration" viewBox="0 0 220 150" role="img" aria-label="Ilustrasi kamera">
+                  <defs>
+                    <linearGradient id="camBody" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#4f9466"/>
+                      <stop offset="100%" stop-color="#2f7a4b"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="28" y="46" width="164" height="84" rx="16" fill="url(#camBody)"/>
+                  <rect x="52" y="30" width="42" height="22" rx="7" fill="#3f865a"/>
+                  <rect x="144" y="36" width="28" height="10" rx="5" fill="#d9efe0" opacity="0.9"/>
+                  <circle cx="110" cy="88" r="34" fill="#eaf5ed"/>
+                  <circle cx="110" cy="88" r="26" fill="#d7eadc"/>
+                  <circle cx="110" cy="88" r="18" fill="#3f865a"/>
+                  <circle cx="110" cy="88" r="8" fill="#7fc08b"/>
+                  <circle cx="116" cy="82" r="3" fill="#eaf7e6"/>
+                </svg>
+              </div>
+              <div class="preview-copy text-center">
+                <div class="fw-semibold">Unggah foto tanaman</div>
+                <div class="small text-secondary">Hasil akan menampilkan top-3 kemungkinan, confidence, dan saran umum.</div>
+              </div>
+            </div>
+            <a href="{% url 'core:identifikasi' %}" class="btn btn-brand w-100"><i class="bi bi-upload me-1"></i> Buka Halaman Unggah</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" id="fitur">
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="eyebrow mb-2">Fitur Utama</div>
+      <h2 class="fw-bold">Dirancang untuk identifikasi awal yang praktis</h2>
+    </div>
+    <div class="row g-3">
+      {% for f in features %}
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="icon-wrap mb-3"><i class="bi bi-{% cycle 'cloud-arrow-up' 'cpu' 'chat-square-text' %}"></i></div>
+          <h5 class="fw-semibold">{{ f.title }}</h5>
+          <p class="text-secondary mb-0">{{ f.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-5 section-soft" id="cara-kerja">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <div class="eyebrow mb-2">Cara Kerja</div>
+        <h2 class="fw-bold mb-3">3 langkah sederhana</h2>
+        <p class="text-secondary">Cukup ambil foto yang jelas, unggah, dan sistem akan menampilkan hasil identifikasi awal beserta saran umum.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="d-grid gap-3">
+          {% for step in steps %}
+          <div class="step-card">
+            <div class="step-num">{{ forloop.counter }}</div>
+            <div>{{ step }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" id="kategori">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="eyebrow mb-2">Kategori Deteksi</div>
+        <h2 class="fw-bold mb-3">Fokus pada gejala penyakit daun padi</h2>
+        <p class="text-secondary">Model saat ini mengenali 7 kelas daun padi (sehat, hawar daun bakteri, bercak cokelat, hawar pelepah, tungro, bercak cokelat sempit, blas daun). Label "gambar tidak sesuai" belum dilatih sebagai kelas model.</p>
+        <div class="d-grid gap-2">
+          {% for code, label in categories %}
+          <div class="category-item"><span class="code">{{ code }}</span><span>{{ label }}</span></div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="disclaimer-card h-100">
+          <div class="d-flex gap-2 align-items-start">
+            <i class="bi bi-shield-exclamation fs-4 text-warning"></i>
+            <div>
+              <h5 class="fw-semibold">Penting: Identifikasi Awal</h5>
+              <p class="text-secondary mb-2">Hasil SIPADI bukan diagnosis pasti. Model tidak mendeteksi gambar non-padi; gunakan foto daun padi yang jelas. Kualitas gambar, cahaya, dan variasi gejala dapat memengaruhi hasil.</p>
+              <p class="text-secondary mb-0">Untuk keputusan penanganan, konfirmasikan hasil dengan penyuluh atau ahli pertanian setempat. Informasi penyakit ditampilkan sebagai informasi umum (draft, perlu verifikasi pakar).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,268 @@
+{
+  "split": "test",
+  "model_path": "models\\seed44_best.pth",
+  "checkpoint": {
+    "best_val_macro_f1": 0.7639932301422984,
+    "seed": 44
+  },
+  "metrics": {
+    "accuracy": 0.7534246575342466,
+    "macro_precision": 0.780952380952381,
+    "macro_recall": 0.7558441558441559,
+    "macro_f1": 0.7520926620209354,
+    "weighted_precision": 0.782648401826484,
+    "weighted_recall": 0.7534246575342466,
+    "weighted_f1": 0.7515916659572491,
+    "per_class": [
+      {
+        "index": 0,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "support": 10
+      },
+      {
+        "index": 1,
+        "precision": 0.8,
+        "recall": 0.7272727272727273,
+        "f1": 0.7619047619047619,
+        "support": 11
+      },
+      {
+        "index": 2,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091,
+        "support": 10
+      },
+      {
+        "index": 3,
+        "precision": 0.8333333333333334,
+        "recall": 0.9090909090909091,
+        "f1": 0.8695652173913043,
+        "support": 11
+      },
+      {
+        "index": 4,
+        "precision": 0.8333333333333334,
+        "recall": 0.45454545454545453,
+        "f1": 0.5882352941176471,
+        "support": 11
+      },
+      {
+        "index": 5,
+        "precision": 0.6666666666666666,
+        "recall": 0.6,
+        "f1": 0.631578947368421,
+        "support": 10
+      },
+      {
+        "index": 6,
+        "precision": 0.5,
+        "recall": 0.8,
+        "f1": 0.6153846153846154,
+        "support": 10
+      }
+    ],
+    "confusion_matrix": [
+      [
+        8,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        8,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        5,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        6,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        8
+      ]
+    ]
+  },
+  "bootstrap_ci": {
+    "accuracy": [
+      0.6575342465753424,
+      0.8493150684931506
+    ],
+    "macro_f1": [
+      0.6413239319674429,
+      0.8289192144281894
+    ],
+    "accuracy_mean": 0.7517397260273972,
+    "macro_f1_mean": 0.7413060497689542
+  },
+  "calibrated_threshold_val": 0.6,
+  "calibration_rows_val": [
+    {
+      "threshold": 0.3,
+      "coverage": 0.987012987012987,
+      "accuracy": 0.7763157894736842,
+      "macro_f1": 0.7740937921062144,
+      "n": 76
+    },
+    {
+      "threshold": 0.35,
+      "coverage": 0.948051948051948,
+      "accuracy": 0.7808219178082192,
+      "macro_f1": 0.7805362109709935,
+      "n": 73
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.8701298701298701,
+      "accuracy": 0.835820895522388,
+      "macro_f1": 0.838284099064727,
+      "n": 67
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 0.8181818181818182,
+      "accuracy": 0.8412698412698413,
+      "macro_f1": 0.8429258883040395,
+      "n": 63
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.7662337662337663,
+      "accuracy": 0.847457627118644,
+      "macro_f1": 0.85074568288854,
+      "n": 59
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.6233766233766234,
+      "accuracy": 0.875,
+      "macro_f1": 0.867749731471536,
+      "n": 48
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.5714285714285714,
+      "accuracy": 0.8863636363636364,
+      "macro_f1": 0.8793853205617912,
+      "n": 44
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.4675324675324675,
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8793032364460934,
+      "n": 36
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.4155844155844156,
+      "accuracy": 0.875,
+      "macro_f1": 0.8599773242630384,
+      "n": 32
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.36363636363636365,
+      "accuracy": 0.8928571428571429,
+      "macro_f1": 0.8809523809523808,
+      "n": 28
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.3246753246753247,
+      "accuracy": 0.92,
+      "macro_f1": 0.9,
+      "n": 25
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.2077922077922078,
+      "accuracy": 0.9375,
+      "macro_f1": 0.9206349206349205,
+      "n": 16
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.1038961038961039,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "n": 8
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.025974025974025976,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "n": 2
+    }
+  ],
+  "chosen_threshold": 0.6,
+  "confusion_matrix_png": "D:\\workshop\\SIPADI\\reports\\confusion_matrix_test.png",
+  "confusion_matrix_csv": "D:\\workshop\\SIPADI\\reports\\confusion_matrix_test.csv",
+  "misclassified_csv": "D:\\workshop\\SIPADI\\reports\\misclassified_test.csv",
+  "per_class_csv": "D:\\workshop\\SIPADI\\reports\\per_class_metrics_test.csv",
+  "pair_analysis": [
+    {
+      "pair": "2<->5",
+      "a_to_b": 0,
+      "b_to_a": 0,
+      "a_support": 10,
+      "b_support": 10
+    },
+    {
+      "pair": "1<->3",
+      "a_to_b": 0,
+      "b_to_a": 0,
+      "a_support": 11,
+      "b_support": 11
+    }
+  ],
+  "n_samples": 73
+}

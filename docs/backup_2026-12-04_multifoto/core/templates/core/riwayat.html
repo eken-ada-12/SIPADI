@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+{% block title %}Riwayat Prediksi - SIPADI{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <div class="eyebrow mb-2">Riwayat</div>
+        <h1 class="fw-bold mb-0">Riwayat Prediksi Anda</h1>
+      </div>
+      <a href="{% url 'core:identifikasi' %}" class="btn btn-brand btn-sm">Identifikasi Baru</a>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} py-2 small">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="hero-card">
+      <div class="hero-card-inner">
+        {% if items %}
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead><tr class="small text-muted"><th>Waktu</th><th>Hasil</th><th>Status</th><th>Confidence</th><th></th></tr></thead>
+            <tbody>
+            {% for item in items %}
+              <tr>
+                <td class="small">{{ item.pred.created_at|date:"d M Y H:i" }}</td>
+                <td>{% if item.penyakit %}<span class="code-badge">{{ item.penyakit.label_id }}</span> {{ item.penyakit.nama }}{% else %}<span class="text-muted">Tidak yakin / top-3 saja</span>{% endif %}</td>
+                <td><span class="badge {% if item.pred.status == 'normal' %}text-bg-success{% elif item.pred.status == 'kemungkinan' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ item.status_label }}</span></td>
+                <td class="small fw-semibold">{{ item.confidence_pct }}%</td>
+                <td class="text-end">
+                  <a class="btn btn-outline-brand btn-sm" href="{% url 'core:hasil' item.pred.pk %}">Detail</a>
+                  <form method="post" action="{% url 'core:hapus_prediksi' item.pred.pk %}" class="d-inline" onsubmit="return confirm('Hapus riwayat ini?');">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <div class="text-secondary">Belum ada riwayat prediksi.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

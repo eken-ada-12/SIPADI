@@ -1,0 +1,145 @@
+REQUIREMENTS TEKNIS - SIPADI
+(Sistem Identifikasi Penyakit Blas Padi)
+
+1. TUJUAN DOKUMEN
+Dokumen ini mendefinisikan kebutuhan teknis implementasi SIPADI: perangkat lunak, library/framework, infrastruktur, konfigurasi, dan standar teknis yang dibutuhkan untuk membangun sistem.
+
+2. KOMPONEN PROGRAM YANG DIBANGUN
+- Web Application (Django)
+  - Modul publik: beranda, petunjuk, unggah gambar, hasil identifikasi, informasi penyakit blas.
+  - Modul admin: autentikasi admin, CRUD informasi penyakit/gejala/saran.
+  - Modul riwayat (opsional): penyimpanan dan tampilan riwayat identifikasi per pengguna.
+- AI Inference Service (dalam Django app/service layer)
+  - Preprocessing gambar, load model, prediksi kelas, penghitungan/penanganan confidence.
+  - Penanganan kasus: gambar tidak valid, objek tidak sesuai, confidence rendah.
+- Data Layer
+  - Skema MySQL untuk pengguna/admin, metadata gambar, hasil identifikasi, konten penyakit/saran.
+  - Media storage untuk file gambar; database menyimpan path/metadata.
+- Model Training Pipeline (offline/terpisah dari runtime web)
+  - Script/notebook training, evaluasi, ekspor artefak model.
+
+3. RUNTIME & BAHASA PEMROGRAMAN
+- Python: 3.10+ (disarankan 3.11) untuk kompatibilitas Django dan library ML.
+- Node.js: opsional, hanya jika diperlukan untuk tooling frontend/build asset; MVP dapat tanpa Node.
+- Browser target: Chrome/Edge/Firefox versi modern, desktop dan mobile.
+
+4. FRAMEWORK & LIBRARY
+
+4.1 Backend Web
+- Django >= 4.2 LTS: framework utama web, routing, ORM, auth, admin.
+- mysqlclient atau PyMySQL: konektor MySQL untuk Django (pilih salah satu, mysqlclient disarankan untuk performa).
+- django-environ atau python-dotenv: manajemen environment variable/secret.
+- Pillow: validasi dan manipulasi dasar gambar.
+- Gunicorn (deployment Linux) / Waitress (deployment Windows): WSGI server production.
+
+4.2 AI / Pengolahan Citra (PyTorch)
+- torch: framework deep learning utama.
+- torchvision: model pretrained (EfficientNet-B0/MobileNetV2), transforms, utilitas gambar.
+- numpy: operasi numerik.
+- Pillow: baca/manipulasi gambar.
+- opencv-python-headless: preprocessing tambahan (opsional).
+- scikit-learn: metrik evaluasi (precision, recall, F1, confusion matrix, classification report).
+- pandas: manajemen label/metadata CSV.
+- matplotlib/seaborn: visualisasi evaluasi (dev/training only).
+
+4.3 Frontend
+- Django Templates: rendering HTML.
+- Bootstrap 5: layout responsif dan komponen UI.
+- HTML5, CSS3, JavaScript (vanilla): interaksi form upload, preview gambar, validasi client-side ringan.
+- Tidak wajib SPA framework (React/Vue) untuk MVP.
+
+4.4 Database & Storage
+- MySQL 8.0+: database utama.
+- MySQL Workbench: administrasi/desain skema (tool).
+- Django ORM + migrations: manajemen skema.
+- Filesystem media storage (MEDIA_ROOT) untuk gambar upload; opsi object storage (S3/MinIO) untuk produksi.
+
+4.5 Development & Quality
+- Git: version control.
+- pip + venv: dependency dan isolasi environment.
+- requirements.txt / pyproject.toml: deklarasi dependency.
+- black / ruff: formatting dan linting Python (opsional tapi disarankan).
+- pytest + pytest-django atau Django TestCase: pengujian.
+- python-decouple/django-environ: config separation.
+
+5. KEBUTUHAN PERANGKAT LUNAK (TOOLS)
+- OS pengembangan: Windows 10/11 atau Linux.
+- Python 3.10+ terpasang.
+- MySQL Server 8.0+ terpasang dan berjalan.
+- MySQL Workbench (opsional, untuk manajemen DB).
+- Git.
+- Editor: VS Code / Kiro.
+- Browser modern untuk pengujian.
+- Virtual environment: venv.
+
+6. DEPENDENCY MINIMAL (MVP)
+Backend:
+- Django>=4.2,<5.3
+- mysqlclient>=2.2  (atau PyMySQL sebagai alternatif)
+- Pillow>=10.0
+- django-environ>=0.11
+- gunicorn>=21.2  (Linux production)
+
+AI Training/Inference (PyTorch only):
+- torch>=2.2
+- torchvision>=0.17
+- numpy>=1.26
+- pandas>=2.2
+- scikit-learn>=1.4
+- matplotlib>=3.8
+- Pillow>=10.0
+
+Dev/Test:
+- pytest>=8.0
+- pytest-django>=4.8
+- ruff>=0.4
+
+Catatan: versi final dipatok saat inisialisasi proyek dan dicatat di requirements.txt.
+
+7. KEBUTUHAN INFRASTRUKTUR & KONFIGURASI
+- Environment variables:
+  - SECRET_KEY, DEBUG, ALLOWED_HOSTS
+  - DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT
+  - MEDIA_ROOT, MEDIA_URL, STATIC_ROOT
+  - MODEL_PATH, CONFIDENCE_THRESHOLD
+- Upload constraint:
+  - Format: JPG/JPEG/PNG
+  - Ukuran maks: ditetapkan (mis. 5MB); divalidasi server-side.
+  - Validasi MIME/type dan dimensi minimum.
+- Storage:
+  - Direktori media terpisah dari static/code.
+  - Nama file disanitasi/diacak untuk mencegah collision/path traversal.
+- Model artifact:
+  - File model (.h5/.keras/.pt/.onnx) disimpan di path terkonfigurasi, tidak di-commit jika besar (gunakan Git LFS atau storage eksternal).
+
+8. KEBUTUHAN DATA & MODEL
+- Dataset gambar dari folder `data-gambar/` dengan label di `data-gambar/labels.csv`.
+- Kelas saat ini (dapat berkembang): K1_daun_sehat, K2_daun_gejala_blas, K3_batang_leher_malai_sehat, K4_batang_leher_malai_gejala_blas, bukan_blas.
+- Split data: 70/15/15 (train/validation/test), group-aware; foto mirip/berasal dari tanaman/sumber sama (`group_id`) tidak boleh terpisah split.
+- Transfer learning PyTorch: EfficientNet-B0 (default) atau MobileNetV2.
+- Augmentasi minimum: rotasi, flip, brightness.
+- Evaluasi minimum: confusion matrix, classification report; perhatikan khusus K2/K4 yang salah terbaca sehat.
+- Artefak output: model `.pt` dan `labels.json`.
+- Threshold confidence untuk klasifikasi "tidak pasti/perlu foto ulang".
+- Disclaimer wajib ditampilkan pada hasil: identifikasi awal, bukan diagnosis pasti.
+
+9. KEBUTUHAN KEAMANAN TEKNIS
+- Validasi upload server-side (ekstensi, MIME, ukuran).
+- Proteksi CSRF Django aktif.
+- Auth admin via Django auth; halaman admin dibatasi permission.
+- Secret tidak hardcoded; gunakan .env dan jangan commit.
+- SQL injection dicegah via ORM/parameterized query.
+- Error handling tidak mengekspos stack trace ke pengguna di production (DEBUG=False).
+
+10. KEBUTUHAN NON-FUNGSIONAL TEKNIS
+- Performa: target inferensi + respons < ~10 detik pada kondisi normal.
+- Kompatibilitas: responsif di mobile dan desktop browser modern.
+- Maintainability: struktur Django apps modular, kode terformat/lint-clean.
+- Reliability: logging error upload/inferensi; pesan error ramah pengguna.
+- Testability: unit/integration test untuk upload, validasi, inferensi, view utama.
+
+11. BATASAN TEKNIS
+- Tidak ada diagnosis pasti, dosis, atau rekomendasi pestisida spesifik.
+- Akurasi bergantung dataset dan kualitas gambar.
+- MVP dapat berjalan tanpa fitur akun pengguna; riwayat memerlukan akun/session design.
+- Model inference real-time bergantung resource server (CPU/GPU).

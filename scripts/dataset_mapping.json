@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "total_samples_default": 500,
+  "seed_default": 42,
+  "split": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "notes": [
+    "Folder dengan status TBD/EXCLUDE tidak disalin.",
+    "Augmentasi bawaan dataset tidak dipakai saat --include-augmented=false (default).",
+    "Lisensi dataset publik harus diverifikasi manual; nilai TBD jangan dianggap izin penggunaan.",
+    "RiceLeafBD Savar (sjkptpgv79) akan ditempatkan di data-gambar/RiceLeafBD_Savar; tunggu instruksi pemetaan (Sheath Blight->3, Narrow Brown Spot->5)."
+  ],
+  "labels": {
+    "0": {
+      "name": "Padi sehat",
+      "english": "Healthy leaf"
+    },
+    "1": {
+      "name": "Hawar daun bakteri",
+      "english": "Bacterial Leaf Blight"
+    },
+    "2": {
+      "name": "Bercak cokelat",
+      "english": "Brown Spot"
+    },
+    "3": {
+      "name": "Hawar pelepah",
+      "english": "Sheath Blight"
+    },
+    "4": {
+      "name": "Tungro",
+      "english": "Tungro"
+    },
+    "5": {
+      "name": "Bercak cokelat sempit",
+      "english": "Narrow Brown Leaf Spot"
+    },
+    "6": {
+      "name": "Gambar tidak sesuai / gejala tidak dikenali",
+      "english": "Out-of-scope / Unknown"
+    },
+    "7": {
+      "name": "Blas",
+      "english": "Leaf Blast"
+    }
+  },
+  "sources": [
+    {
+      "id": "mendeley_g7tcwvshff1",
+      "name": "Rice Leaf and Crop Disease Detection Dataset (Mendeley)",
+      "url_or_doi": "10.17632/g7tcwvshff.1",
+      "institution": "Daffodil International University",
+      "license_status": "TBD",
+      "license_note": "Jumlah file asli identik dengan folder orginal di data-gambar; verifikasi lisensi manual wajib sebelum penggunaan/publikasi.",
+      "mapping": [
+        {
+          "path": "data-gambar/Healthy _leaf/orginal",
+          "label": 0,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Kandidat label 0. Verifikasi visual/duplikat tetap dilakukan skrip."
+        },
+        {
+          "path": "data-gambar/Bacterial Leaf Blight/orginal",
+          "label": 1,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Kandidat label 1 (g7tcwvshff orginal)."
+        },
+        {
+          "path": "data-gambar/Tungro/orginal",
+          "label": 4,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Kandidat label 4."
+        },
+        {
+          "path": "data-gambar/Rice Blast/orginal",
+          "label": 7,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Kandidat label 7 (Leaf Blast, fokus daun/pelepah terlihat jelas sesuai scope)."
+        },
+        {
+          "path": "data-gambar/Healthy _leaf/aug",
+          "label": 0,
+          "status": "EXCLUDE",
+          "type": "augmented",
+          "notes": "Augmentasi bawaan; default tidak dipakai."
+        },
+        {
+          "path": "data-gambar/Bacterial Leaf Blight/augmented",
+          "label": 1,
+          "status": "EXCLUDE",
+          "type": "augmented",
+          "notes": "Augmentasi bawaan; default tidak dipakai."
+        },
+        {
+          "path": "data-gambar/Tungro/augmented",
+          "label": 4,
+          "status": "EXCLUDE",
+          "type": "augmented",
+          "notes": "Augmentasi bawaan; default tidak dipakai."
+        },
+        {
+          "path": "data-gambar/Rice Blast/augmented",
+          "label": 7,
+          "status": "EXCLUDE",
+          "type": "augmented",
+          "notes": "Augmentasi bawaan; default tidak dipakai."
+        }
+      ]
+    },
+    {
+      "id": "mendeley_kx9rx8p2mz1",
+      "name": "RiceLeafBD Sylhet (Mendeley)",
+      "url_or_doi": "10.17632/kx9rx8p2mz.1",
+      "institution": "TBD",
+      "license_status": "TBD",
+      "license_note": "Lisensi belum dicek manual oleh pengguna; jangan dianggap izin penggunaan. Dataset diekstrak manual ke data-gambar/.",
+      "mapping": [
+        {
+          "path": "data-gambar/Healthy Leaf",
+          "label": 0,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Sylhet Healthy Leaf. Verifikasi lisensi manual."
+        },
+        {
+          "path": "data-gambar/RiceLeafBD_Sylhet/Bacterial Leaf Blight",
+          "label": 1,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Sylhet Bacterial Leaf Blight (dipindah ke folder terpisah). Dua sumber ke label 1 diizinkan; dedup MD5+phash."
+        },
+        {
+          "path": "data-gambar/Brown Spot",
+          "label": 2,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Sylhet Brown Spot. Label 2 sebelumnya kosong."
+        },
+        {
+          "path": "data-gambar/Tungro Virus",
+          "label": 4,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Sylhet Tungro Virus. Perhatikan nama folder beda dari Tungro g7tcwvshff."
+        }
+      ]
+    },
+    {
+      "id": "mendeley_sjkptpgv79",
+      "name": "RiceLeafBD Savar (Mendeley)",
+      "url_or_doi": "10.17632/sjkptpgv79.1",
+      "institution": "TBD",
+      "license_status": "TBD",
+      "license_note": "Lisensi TBD (belum dicek manual). Folder RiceLeafBD_Savar dipetakan ke label 3,5,0,4,7 (original only).",
+      "mapping": [
+        {
+          "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight",
+          "label": 3,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Savar (sjkptpgv79). Original only; no augmentation folder used."
+        },
+        {
+          "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot",
+          "label": 5,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Savar (sjkptpgv79). Original only; no augmentation folder used."
+        },
+        {
+          "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf",
+          "label": 0,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Savar (sjkptpgv79). Merged into label 0 (Padi sehat). Original only."
+        },
+        {
+          "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro",
+          "label": 4,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Savar (sjkptpgv79). Original only."
+        },
+        {
+          "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast",
+          "label": 7,
+          "status": "APPROVED_CANDIDATE",
+          "type": "original",
+          "notes": "Savar (sjkptpgv79). Original only."
+        }
+      ]
+    },
+    {
+      "id": "rice_folder_tbd",
+      "name": "data-gambar/Rice (sumber TBD)",
+      "url_or_doi": "TBD",
+      "institution": "TBD",
+      "license_status": "TBD",
+      "license_note": "Jangan dipetakan sebelum verifikasi visual manual. Dugaan: kelas Rice umum, bukan penyakit spesifik.",
+      "mapping": [
+        {
+          "path": "data-gambar/Rice/orginal",
+          "label": "TBD",
+          "status": "TBD",
+          "type": "original",
+          "notes": "585 file; TBD/EXCLUDE sampai verifikasi visual."
+        },
+        {
+          "path": "data-gambar/Rice/augmented",
+          "label": "TBD",
+          "status": "TBD",
+          "type": "augmented",
+          "notes": "743 file; TBD/EXCLUDE."
+        }
+      ]
+    },
+    {
+      "id": "old_dataset_stems",
+      "name": "Dataset lama 6 folder (lokasi akan dikonfirmasi pengguna)",
+      "url_or_doi": "TBD",
+      "institution": "TBD",
+      "license_status": "TBD",
+      "license_note": "Folder lama belum ditemukan di workspace saat inventarisasi; jangan dianggap hilang. Mapping disiapkan sebagai TBD/EXCLUDE.",
+      "mapping": [
+        {
+          "path": "bukan penyakit blas",
+          "label": "TBD",
+          "status": "TBD",
+          "type": "unknown",
+          "notes": "JANGAN dipetakan otomatis ke kelas 6/apa pun sebelum konfirmasi isi; bisa penyakit lain."
+        },
+        {
+          "path": "batang sehat",
+          "label": "EXCLUDE",
+          "status": "EXCLUDE",
+          "type": "out_of_scope",
+          "notes": "Batang/leher malai di luar cakupan."
+        },
+        {
+          "path": "batang mulai sehat",
+          "label": "EXCLUDE",
+          "status": "EXCLUDE",
+          "type": "out_of_scope",
+          "notes": "Batang/leher malai di luar cakupan."
+        },
+        {
+          "path": "batan mulai amblas",
+          "label": "EXCLUDE",
+          "status": "EXCLUDE",
+          "type": "out_of_scope",
+          "notes": "Batang/leher malai di luar cakupan."
+        },
+        {
+          "path": "daun sehat",
+          "label": "TBD",
+          "status": "TBD",
+          "type": "original",
+          "notes": "Kandidat label 0 bila ditemukan dan diverifikasi; saat ini MISSING."
+        },
+        {
+          "path": "daun amblas",
+          "label": "TBD",
+          "status": "TBD",
+          "type": "original",
+          "notes": "Kemungkinan blas daun; perlu konfirmasi karena nama lama ambigu."
+        },
+        {
+          "path": "daun gejala blas",
+          "label": "TBD",
+          "status": "TBD",
+          "type": "original",
+          "notes": "Kandidat label 7 bila ditemukan dan diverifikasi; saat ini MISSING."
+        }
+      ]
+    }
+  ],
+  "source_weights": {
+    "0": {
+      "mendeley_kx9rx8p2mz1": 0.34,
+      "mendeley_g7tcwvshff1": 0.33,
+      "mendeley_sjkptpgv79": 0.33
+    },
+    "1": {
+      "mendeley_kx9rx8p2mz1": 0.7,
+      "mendeley_g7tcwvshff1": 0.3
+    },
+    "2": {
+      "mendeley_kx9rx8p2mz1": 1.0
+    },
+    "3": {
+      "mendeley_sjkptpgv79": 1.0
+    },
+    "4": {
+      "mendeley_kx9rx8p2mz1": 0.34,
+      "mendeley_g7tcwvshff1": 0.33,
+      "mendeley_sjkptpgv79": 0.33
+    },
+    "5": {
+      "mendeley_sjkptpgv79": 1.0
+    },
+    "7": {
+      "mendeley_g7tcwvshff1": 0.5,
+      "mendeley_sjkptpgv79": 0.5
+    },
+    "_default": "balanced_round_robin",
+    "_note": "Bobot dinormalisasi ke sumber tersedia. Savar diterapkan per path mapping aktual."
+  }
+}

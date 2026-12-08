@@ -1,0 +1,27 @@
+label_a,label_b,distance,transform_a,transform_b,split_a,split_b,path_a,path_b,source_a,source_b
+0,7,4,identity,flip_v,,,data-gambar/Healthy _leaf/orginal/leaf/20241114_145540.jpg,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241114_163538.jpg,mendeley_g7tcwvshff1,mendeley_g7tcwvshff1
+0,5,2,identity,flip_v,,,data-gambar/Healthy _leaf/orginal/leaf/20241114_150652.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_131344_1.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+0,5,4,identity,flip_v,,,data-gambar/Healthy _leaf/orginal/leaf/20241114_150652.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_131346.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+0,5,4,rot270,identity,,,data-gambar/Healthy _leaf/orginal/leaf/20241114_151542.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_124013.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+1,7,4,identity,identity,,,data-gambar/Bacterial Leaf Blight/orginal/IMG_20241114_154044.jpg,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241114_163340.jpg,mendeley_g7tcwvshff1,mendeley_g7tcwvshff1
+4,7,4,identity,identity,,,data-gambar/Tungro/orginal/IMG_20241114_153934.jpg,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241114_152615.jpg,mendeley_g7tcwvshff1,mendeley_g7tcwvshff1
+4,5,4,identity,rot90,,,data-gambar/Tungro/orginal/IMG_20241114_153934.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_130614_1.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+4,0,4,identity,transverse,,,data-gambar/Tungro/orginal/IMG_20241114_161040.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_133050.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+4,0,4,identity,transverse,,,data-gambar/Tungro/orginal/IMG_20241114_161040.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_133051.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+7,0,4,flip_v,identity,,,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241031_155147.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103131602.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+7,0,2,flip_h,identity,,,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241031_155147.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_133050.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+7,0,4,flip_h,identity,,,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241031_155147.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_133051.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+0,7,4,rot180,identity,,,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_133050.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103121440.jpg,mendeley_sjkptpgv79,mendeley_sjkptpgv79
+0,7,4,rot180,identity,,,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_133051.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103121440.jpg,mendeley_sjkptpgv79,mendeley_sjkptpgv79
+4,7,4,identity,rot90,,,data-gambar/Tungro/orginal/IMG_20241114_161236.jpg,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241031_150133.jpg,mendeley_g7tcwvshff1,mendeley_g7tcwvshff1
+7,0,4,flip_h,identity,,,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241031_112617.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_141327.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+7,5,4,identity,rot90,,,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241031_122620.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_130621.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+7,5,4,rot270,identity,,,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241031_122620.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_130622.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+7,5,4,transverse,identity,,,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241031_123157.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_130622.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+7,5,4,identity,rot270,,,data-gambar/Rice Blast/orginal/Rice Blast/IMG_20241114_151431.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_130345.jpg,mendeley_g7tcwvshff1,mendeley_sjkptpgv79
+1,4,2,identity,identity,,,data-gambar/RiceLeafBD_Sylhet/Bacterial Leaf Blight/314585873_500957292090998_2790838066914251733_n.jpg,data-gambar/Tungro Virus/310180475_5721477531224330_1862080541967900866_n.jpg,mendeley_kx9rx8p2mz1,mendeley_kx9rx8p2mz1
+5,0,4,identity,flip_v,,,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_130347_1.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_135422.jpg,mendeley_sjkptpgv79,mendeley_sjkptpgv79
+5,0,4,identity,identity,,,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_133911.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_133910.jpg,mendeley_sjkptpgv79,mendeley_sjkptpgv79
+5,0,4,identity,identity,,,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_135802.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_135803.jpg,mendeley_sjkptpgv79,mendeley_sjkptpgv79
+5,0,0,identity,identity,,,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_140745.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_140742.jpg,mendeley_sjkptpgv79,mendeley_sjkptpgv79
+5,0,2,identity,identity,,,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_141307.jpg,data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_141309.jpg,mendeley_sjkptpgv79,mendeley_sjkptpgv79

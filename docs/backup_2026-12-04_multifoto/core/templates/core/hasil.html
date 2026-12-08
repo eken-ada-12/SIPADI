@@ -1,0 +1,155 @@
+{% extends "core/base.html" %}
+
+{% block title %}Hasil Identifikasi - SIPADI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+      <div>
+        <div class="eyebrow mb-2">Hasil Identifikasi</div>
+        <h1 class="fw-bold mb-0">Analisis Gambar Tanaman</h1>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'core:riwayat' %}" class="btn btn-outline-brand"><i class="bi bi-clock-history me-1"></i> Riwayat</a>
+        <a href="{% url 'core:identifikasi' %}" class="btn btn-outline-brand"><i class="bi bi-arrow-repeat me-1"></i> Uji Gambar Lain</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="hero-card h-100">
+          <div class="hero-card-inner">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge rounded-pill text-bg-light">Gambar Unggahan</span>
+              <span class="small text-muted">{{ pred.created_at|date:"d M Y H:i" }}</span>
+            </div>
+            <div class="upload-preview mb-0">
+              <img src="{{ pred.gambar.url }}" alt="Hasil identifikasi" class="preview-img">
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card mt-4">
+          <div class="hero-card-inner">
+            <h5 class="fw-semibold mb-3">Top-3 Kemungkinan</h5>
+            {% for item in top_items %}
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span><span class="code-badge">{{ item.label_id }}</span> {{ item.name }}</span>
+                <span class="fw-semibold">{{ item.confidence_pct }}%</span>
+              </div>
+              <div class="progress" role="progressbar" aria-valuenow="{{ item.confidence_pct }}" aria-valuemin="0" aria-valuemax="100" style="height:9px;">
+                <div class="progress-bar" style="width: {{ item.confidence_pct }}%; background: var(--brand);"></div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="result-box status-{% if pred.status == 'normal' %}sehat{% elif pred.status == 'kemungkinan' %}waspada{% else %}info{% endif %} h-100">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div class="fw-semibold fs-5">
+              {% if pred.status == 'tidak_yakin' %}
+                <span class="code-badge">?</span> Tidak yakin
+              {% elif penyakit %}
+                <span class="code-badge">{{ penyakit.label_id }}</span>
+                {% if pred.status == 'kemungkinan' %}Kemungkinan {{ penyakit.nama }}{% else %}{{ penyakit.nama }}{% endif %}
+              {% else %}
+                Hasil tidak tersedia
+              {% endif %}
+            </div>
+            {% if pred.status == 'tidak_yakin' %}<span class="badge text-bg-secondary">Tidak yakin</span>
+            {% elif pred.status == 'kemungkinan' %}<span class="badge text-bg-warning">Kemungkinan</span>
+            {% else %}<span class="badge text-bg-success">Normal</span>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <div class="small text-muted mb-1">Confidence tertinggi</div>
+            <div class="progress" role="progressbar" aria-valuenow="{{ confidence_pct }}" aria-valuemin="0" aria-valuemax="100" style="height:10px;">
+              <div class="progress-bar bg-success" style="width: {{ confidence_pct }}%"></div>
+            </div>
+            <div class="small fw-semibold mt-1">{{ confidence_pct }}% (ambang normal {{ threshold_high_pct }}%, ambang kemungkinan {{ threshold_low_pct }}%)</div>
+          </div>
+
+          {% if pred.status == 'tidak_yakin' %}
+            <div class="alert alert-warning small">
+              Model kurang yakin atau gambar di luar cakupan. Jangan gunakan satu penyakit sebagai jawaban pasti. Lihat top-3 di samping sebagai kemungkinan, lalu coba foto ulang.
+            </div>
+            {% if ood_reasons %}
+            <div class="mb-3">
+              <div class="fw-semibold mb-1">Alasan gambar ditandai</div>
+              <ul class="text-secondary mb-0 ps-3 small">
+                {% for reason in ood_reasons %}<li>{{ reason }}</li>{% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+            <div class="mb-3">
+              <div class="fw-semibold mb-1">Saran</div>
+              <ul class="text-secondary mb-0 ps-3 small">
+                <li>Ambil foto lebih dekat pada gejala, dengan cahaya cukup.</li>
+                <li>Gunakan latar sederhana dan hindari blur.</li>
+                <li>Pastikan objek adalah daun padi, bukan bagian lain atau objek lain.</li>
+                <li>Konsultasikan dengan penyuluh pertanian/BPP jika gejala berlanjut.</li>
+              </ul>
+            </div>
+          {% else %}
+            {% if pred.status == 'kemungkinan' %}
+            <div class="alert alert-warning small">Confidence berada di bawah ambang normal. Hasil ini hanya kemungkinan dan perlu verifikasi.</div>
+            {% endif %}
+            {% if penyakit %}
+              <p class="text-secondary mb-3">{{ penyakit.deskripsi }}</p>
+              {% if penyakit.is_draft %}
+              <div class="small mb-3" style="color:#6b5a2b;background:#fff9e8;border:1px solid #f1dfad;padding:.5rem .7rem;border-radius:8px;">
+                <i class="bi bi-info-circle me-1"></i>Informasi umum, belum diverifikasi pakar.
+              </div>
+              {% endif %}
+              <div class="mb-3">
+                <div class="fw-semibold mb-1">Gejala umum</div>
+                <div class="text-secondary small" style="white-space:pre-line">{{ penyakit.gejala }}</div>
+              </div>
+              <div class="mb-3">
+                <div class="fw-semibold mb-1">Saran penanganan umum</div>
+                <div class="text-secondary small" style="white-space:pre-line">{{ penyakit.saran_penanganan_umum }}</div>
+              </div>
+              <div class="mb-3 small text-muted">
+                <div class="fw-semibold mb-1">Sumber rujukan (perlu dicek)</div>
+                <div style="white-space:pre-line">{{ penyakit.sumber_rujukan }}</div>
+              </div>
+            {% endif %}
+          {% endif %}
+
+          <div class="disclaimer-inline mb-3">
+            <i class="bi bi-shield-exclamation text-warning me-1"></i>
+            <strong>Disclaimer:</strong> Hasil ini adalah identifikasi awal berbasis AI, bukan diagnosis pasti. Sistem dapat menandai gambar buram/tidak dikenali, tetapi bukan detektor non-padi yang tervalidasi penuh. Keputusan penanganan sebaiknya dikonfirmasi dengan penyuluh atau ahli pertanian.
+          </div>
+
+          <hr>
+          <h6 class="fw-semibold">Umpan balik</h6>
+          {% if feedback_existing %}
+            <div class="small text-secondary mb-2">Umpan balik sudah tersimpan. Anda dapat memperbaruinya.</div>
+          {% endif %}
+          <form method="post" action="{% url 'core:kirim_umpan_balik' pred.pk %}">
+            {% csrf_token %}
+            <div class="mb-2">
+              <label class="form-label small mb-1">Apakah hasil ini sesuai?</label>
+              {{ feedback_form.hasil_sesuai }}
+            </div>
+            <div class="mb-2">
+              <label class="form-label small mb-1">Label koreksi (opsional)</label>
+              {{ feedback_form.label_koreksi }}
+            </div>
+            <div class="mb-2">
+              <label class="form-label small mb-1">Catatan</label>
+              {{ feedback_form.catatan }}
+            </div>
+            <button class="btn btn-brand btn-sm" type="submit">Simpan Umpan Balik</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

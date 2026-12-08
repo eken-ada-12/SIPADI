@@ -1,0 +1,359 @@
+[
+  {
+    "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight",
+    "label": 3,
+    "total": 626,
+    "patterns": {
+      "long_number+trailing_number": 619,
+      "aug_keyword+long_number": 4,
+      "aug_keyword+long_number+paren_number": 2,
+      "long_number": 1
+    },
+    "multi_variant_groups": 4,
+    "top_groups": [
+      {
+        "base": "img_20241029",
+        "count": 561,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241029_113349.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241029_113818.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241029_113920.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241029_113957.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241029_114033.jpg"
+        ]
+      },
+      {
+        "base": "img_20241031",
+        "count": 40,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241031_123618.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241031_123626.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241031_123638.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241031_123742.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241031_123812.jpg"
+        ]
+      },
+      {
+        "base": "pxl_20241029",
+        "count": 6,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/PXL_20241029_115947625.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/PXL_20241029_115950127.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/PXL_20241029_115952938.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/PXL_20241029_115956137.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/PXL_20241029_115958593.jpg"
+        ]
+      },
+      {
+        "base": "img_20241029_124634 - copy",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241029_124634 - Copy (2).jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Sheath_Blight/IMG_20241029_124634 - Copy (3).jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot",
+    "label": 5,
+    "total": 476,
+    "patterns": {
+      "long_number+trailing_number": 476
+    },
+    "multi_variant_groups": 2,
+    "top_groups": [
+      {
+        "base": "img_20241031",
+        "count": 443,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_123820.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_123822.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_123900.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_123902.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_123938.jpg"
+        ]
+      },
+      {
+        "base": "img_20241031_130258",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_130258_1.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Narrow_Brown_Spot/IMG_20241031_130258_2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf",
+    "label": 0,
+    "total": 834,
+    "patterns": {
+      "long_number+trailing_number": 656,
+      "long_number": 178
+    },
+    "multi_variant_groups": 32,
+    "top_groups": [
+      {
+        "base": "img_20241031",
+        "count": 542,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_132440.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_132441.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_132450.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_132451.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241031_132452.jpg"
+        ]
+      },
+      {
+        "base": "img_20241103",
+        "count": 16,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241103_124632.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241103_124634.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241103_124637.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241103_124639.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG_20241103_124640.jpg"
+        ]
+      },
+      {
+        "base": "img20241103125234",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125234.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125234_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103125252",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125252.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125252_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103125326",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125326.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125326_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103125445",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125445.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125445_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103125530",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125530.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125530_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103125631",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125631.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125631_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103125643",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125643.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125643_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103125806",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125806.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Normal_Leaf/IMG20241103125806_01.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro",
+    "label": 4,
+    "total": 494,
+    "patterns": {
+      "long_number+trailing_number": 327,
+      "long_number": 167
+    },
+    "multi_variant_groups": 8,
+    "top_groups": [
+      {
+        "base": "img_20241103",
+        "count": 312,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG_20241103_103838.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG_20241103_103839.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG_20241103_103842.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG_20241103_103849.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG_20241103_103903.jpg"
+        ]
+      },
+      {
+        "base": "img20241103112503",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103112503.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103112503_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103113159",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113159.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113159_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103113203",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113203.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113203_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103113212",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113212.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113212_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103113636",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113636.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113636_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103113657",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113657.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113657_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103113837",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113837.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Tungro/IMG20241103113837_01.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast",
+    "label": 7,
+    "total": 720,
+    "patterns": {
+      "long_number+trailing_number": 516,
+      "long_number": 204
+    },
+    "multi_variant_groups": 24,
+    "top_groups": [
+      {
+        "base": "img_20241103",
+        "count": 439,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG_20241103_120527.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG_20241103_120530.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG_20241103_120537.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG_20241103_120539.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG_20241103_120547.jpg"
+        ]
+      },
+      {
+        "base": "img20241103120555",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120555.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120555_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103120624",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120624.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120624_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103120640",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120640.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120640_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103120758",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120758.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120758_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103120819",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120819.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120819_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103120828",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120828.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120828_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103120939",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120939.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103120939_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103121450",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103121450.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103121450_01.jpg"
+        ]
+      },
+      {
+        "base": "img20241103121503",
+        "count": 2,
+        "examples": [
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103121503.jpg",
+          "data-gambar/RiceLeafBD_Savar/RiceLeafBD/Blast/IMG20241103121503_01.jpg"
+        ]
+      }
+    ]
+  }
+]

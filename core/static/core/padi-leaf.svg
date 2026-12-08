@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7bc67a"/>
+      <stop offset="100%" stop-color="#2f7a4b"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3f9a5a"/>
+      <stop offset="100%" stop-color="#9bd18a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#eef6f0"/>
+  <g transform="translate(6 6)">
+    <!-- main leaf -->
+    <path d="M10 42 C12 30 18 18 34 8 C37 18 36 30 26 38 C20 43 14 44 10 42 Z" fill="url(#g1)"/>
+    <path d="M13 39 C16 29 22 20 33 12" fill="none" stroke="#eaf7e6" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+    <!-- side leaf -->
+    <path d="M24 42 C26 34 31 28 41 23 C41 30 37 36 31 40 C28 42 26 42 24 42 Z" fill="url(#g2)"/>
+    <path d="M26 40 C29 35 33 31 39 27" fill="none" stroke="#eff9ea" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+    <!-- grains -->
+    <ellipse cx="36" cy="10" rx="2.2" ry="3.2" fill="#d9c45a" transform="rotate(20 36 10)"/>
+    <ellipse cx="40" cy="14" rx="2" ry="3" fill="#e6d46a" transform="rotate(35 40 14)"/>
+    <ellipse cx="43" cy="19" rx="1.8" ry="2.8" fill="#d9c45a" transform="rotate(50 43 19)"/>
+    <ellipse cx="44" cy="24" rx="1.6" ry="2.5" fill="#e6d46a" transform="rotate(65 44 24)"/>
+    <!-- stem -->
+    <path d="M10 42 C9 45 8 47 7 50" fill="none" stroke="#6a8f5a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
