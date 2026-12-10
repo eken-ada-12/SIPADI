@@ -11,30 +11,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+  <link rel="stylesheet" href="{% static 'core/style.css' %}?v=3">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg sticky-top nav-glass">
+  {% with un=request.resolver_match.url_name %}
+  <nav class="navbar navbar-expand-lg sticky-top nav-glass" id="mainNav" data-page="{{ un|default:'' }}">
     <div class="container py-1">
       <a class="navbar-brand fw-bold brand d-inline-flex align-items-center gap-2" href="{% url 'core:home' %}">
         <img src="{% static 'core/padi-leaf.svg' %}" alt="Logo SIPADI daun padi" class="brand-icon" width="34" height="34">
         <span>SIPADI</span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Buka menu navigasi">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMain">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Beranda</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}#fitur">Fitur</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}#cara-kerja">Cara Kerja</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'core:penyakit_lain' %}">Penyakit Lain</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'core:riwayat' %}">Riwayat</a></li>
-          <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm px-3" href="{% url 'core:identifikasi' %}">Mulai Identifikasi</a></li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill{% if un == 'home' %} is-active{% endif %}" href="{% url 'core:home' %}" data-spy-target="home"{% if un == 'home' %} aria-current="page"{% endif %}>Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill" href="{% url 'core:home' %}#fitur" data-spy-target="fitur">Fitur</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill" href="{% url 'core:home' %}#cara-kerja" data-spy-target="cara-kerja">Cara Kerja</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill{% if un == 'penyakit_lain' %} is-active{% endif %}" href="{% url 'core:penyakit_lain' %}"{% if un == 'penyakit_lain' %} aria-current="page"{% endif %}>Penyakit Padi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill{% if un == 'riwayat' %} is-active{% endif %}" href="{% url 'core:riwayat' %}"{% if un == 'riwayat' %} aria-current="page"{% endif %}>Riwayat</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-brand btn-sm px-3 nav-cta{% if un == 'identifikasi' %} is-active{% endif %}" href="{% url 'core:identifikasi' %}"{% if un == 'identifikasi' %} aria-current="page"{% endif %}>Mulai Identifikasi</a>
+          </li>
         </ul>
       </div>
     </div>
   </nav>
+  {% endwith %}
 
   {% block content %}{% endblock %}
 
@@ -49,5 +63,70 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const nav = document.getElementById('mainNav');
+      if (!nav) return;
+
+      const pageName = nav.getAttribute('data-page');
+      if (pageName !== 'home' || !('IntersectionObserver' in window)) return;
+
+      const links = Array.from(nav.querySelectorAll('[data-spy-target]'));
+      if (!links.length) return;
+
+      const byTarget = {};
+      links.forEach((link) => { byTarget[link.dataset.spyTarget] = link; });
+
+      function setActive(target) {
+        links.forEach((link) => {
+          const on = link.dataset.spyTarget === target;
+          link.classList.toggle('is-active', on);
+          if (on) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      const sections = links
+        .filter((link) => link.dataset.spyTarget !== 'home')
+        .map((link) => document.getElementById(link.dataset.spyTarget))
+        .filter(Boolean);
+
+      if (!sections.length) return;
+
+      const ratios = new Map();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        let best = null;
+        let bestRatio = 0;
+        ratios.forEach((ratio, id) => {
+          if (ratio > bestRatio) { bestRatio = ratio; best = id; }
+        });
+        if (window.scrollY < 80) {
+          setActive('home');
+        } else if (best) {
+          setActive(best);
+        }
+      }, { rootMargin: '-88px 0px -50% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+      sections.forEach((section) => observer.observe(section));
+
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          ticking = false;
+          if (window.scrollY < 80) setActive('home');
+        });
+      }, { passive: true });
+
+      if (location.hash) {
+        const id = location.hash.slice(1);
+        if (byTarget[id]) setActive(id);
+      }
+    })();
+  </script>
 </body>
 </html>

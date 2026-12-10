@@ -15,33 +15,32 @@ import sys
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-def _load_dotenv(path):
-    if not path.exists():
-        return
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip().strip("\"'")
-        if key:
-            os.environ.setdefault(key, value)
+# Muat variabel dari .env (variabel environment yang sudah diset tidak ditimpa).
+# Dipanggil di settings.py agar berlaku untuk manage.py, runserver, WSGI, dan ASGI.
+load_dotenv(BASE_DIR / ".env")
 
 
-_load_dotenv(BASE_DIR / ".env")
+def _env_bool(name, default=False):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes"}
+
+
+def _env_list(name, default=""):
+    return [item.strip() for item in os.environ.get(name, default).split(",") if item.strip()]
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() in {"1", "true", "yes"}
+DEBUG = _env_bool("DJANGO_DEBUG", False)
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
@@ -51,24 +50,15 @@ if not SECRET_KEY:
         SECRET_KEY = "django-insecure-dev-only-do-not-use-in-production"
     else:
         raise ImproperlyConfigured(
-            "DJANGO_SECRET_KEY wajib diset saat DEBUG=False. "
-            "Contoh: set DJANGO_SECRET_KEY=<nilai-acak-panjang> atau lihat .env.example."
+            "DJANGO_SECRET_KEY belum diset. Salin .env.example menjadi .env lalu isi nilainya."
         )
 
-ALLOWED_HOSTS = [
-    h.strip()
-    for h in os.environ.get(
-        "DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,.trycloudflare.com"
-    ).split(",")
-    if h.strip()
-]
-CSRF_TRUSTED_ORIGINS = [
-    o.strip()
-    for o in os.environ.get(
-        "DJANGO_CSRF_TRUSTED_ORIGINS", "https://*.trycloudflare.com"
-    ).split(",")
-    if o.strip()
-]
+ALLOWED_HOSTS = _env_list(
+    "DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,.trycloudflare.com"
+)
+CSRF_TRUSTED_ORIGINS = _env_list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS", "https://*.trycloudflare.com"
+)
 
 # Production-oriented defaults (aktif saat DEBUG=False).
 if not DEBUG:

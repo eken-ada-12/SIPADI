@@ -30,3 +30,13 @@ artifacts/*.pt
 # Env
 .env
 .env.*
+!.env.example
+
+
+echo db.sqlite3*>> .gitignore
+echo *.sqlite3>> .gitignore
+echo *.bak*>> .gitignore
+
+db.sqlite3*
+*.sqlite3
+*.bak*

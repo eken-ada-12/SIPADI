@@ -1,52 +1,64 @@
 {% extends "core/base.html" %}
 
-{% block title %}Penyakit Lain - SIPADI{% endblock %}
+{% block title %}Penyakit Padi - SIPADI{% endblock %}
 
 {% block content %}
 <section class="py-5">
   <div class="container">
-    <div class="mb-4">
+    <div class="mb-4" style="max-width: 62rem;">
       <div class="eyebrow mb-2">Edukasi</div>
-      <h1 class="fw-bold mb-2">Penyakit Lain (Belum Dikenali Model)</h1>
-      <p class="text-secondary mb-0">Gejala di foto tidak cocok? Mungkin penyakit lain yang belum dikenali. Hubungi penyuluh pertanian setempat.</p>
+      <h1 class="fw-bold mb-3">Penyakit Padi</h1>
+      <p class="text-secondary mb-0">SIPADI mengenali 6 penyakit daun padi (Hawar daun bakteri, Bercak cokelat, Hawar pelepah, Tungro, Bercak cokelat sempit, Blas) dan daun sehat. Penyakit lain belum dikenali dan dapat salah terklasifikasi. Daftar di bawah ini hanya informasi edukasi umum (draft, perlu verifikasi pakar).</p>
     </div>
 
-    <div class="alert alert-light border small mb-4" role="note">
-      <i class="bi bi-info-circle text-brand me-1"></i>
-      <strong>Ruang lingkup SIPADI:</strong> SIPADI mengenali 6 penyakit daun padi (Hawar daun bakteri, Bercak cokelat, Hawar pelepah, Tungro, Bercak cokelat sempit, Blas) dan daun sehat. Penyakit lain belum dikenali dan dapat salah terklasifikasi.
-      Daftar di bawah ini hanya informasi edukasi umum (draft, perlu verifikasi pakar), <strong>bukan hasil identifikasi model</strong>.
-    </div>
-
-    <div class="row g-3">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
       {% for p in items %}
-      <div class="col-md-6">
-        <div class="feature-card h-100">
-          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-            <h5 class="fw-semibold mb-0">{{ p.nama }}</h5>
-            <span class="badge text-bg-light">{{ p.get_penyebab_display }}</span>
+      <div class="col">
+        <article class="edu-card h-100">
+          <h2 class="h5 fw-semibold mb-1">{{ p.nama }}</h2>
+          <p class="edu-subtitle text-secondary small mb-0">{{ p.penyebab_singkat }}</p>
+
+          <div class="edu-block">
+            <h3 class="edu-label">
+              <svg class="edu-label-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              Gejala
+            </h3>
+            <ul class="edu-list">
+              {% for g in p.gejala %}<li>{{ g }}</li>{% endfor %}
+            </ul>
           </div>
-          <p class="text-secondary small mb-2">{{ p.deskripsi }}</p>
-          <div class="small text-muted mb-2"><strong>Nama Inggris:</strong> {{ p.nama_en }}</div>
-          <div class="mb-2">
-            <div class="fw-semibold small mb-1">Ciri/gejala umum (perlu dicek pakar)</div>
-            <div class="text-secondary small" style="white-space:pre-line">{{ p.gejala }}</div>
+
+          <div class="edu-block">
+            <h3 class="edu-label">
+              <svg class="edu-label-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+              Penyebab
+            </h3>
+            <p class="edu-text text-secondary small mb-0">{{ p.penyebab }}</p>
           </div>
-          <div class="mb-2">
-            <div class="fw-semibold small mb-1">Anjuran umum (bukan rekomendasi pestisida)</div>
-            <div class="text-secondary small" style="white-space:pre-line">{{ p.saran_penanganan_umum }}</div>
+
+          <div class="edu-block">
+            <h3 class="edu-label">
+              <svg class="edu-label-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              Cara Penanganan
+            </h3>
+            <ul class="edu-list">
+              {% for h in p.penanganan %}<li>{{ h }}</li>{% endfor %}
+            </ul>
           </div>
-          <div class="small mb-2" style="color:#6b5a2b;background:#fff9e8;border:1px solid #f1dfad;padding:.5rem .7rem;border-radius:8px;">
-            <i class="bi bi-info-circle me-1"></i>Informasi umum, belum diverifikasi pakar. Bukan hasil identifikasi model.
-          </div>
-          <div class="small text-muted">
-            <div class="fw-semibold mb-1">Sumber rujukan (perlu dicek)</div>
-            <div style="white-space:pre-line">{{ p.sumber_rujukan }}</div>
-          </div>
-        </div>
+        </article>
       </div>
       {% empty %}
       <div class="col-12">
-        <div class="hero-card"><div class="hero-card-inner text-secondary">Belum ada data penyakit edukasi.</div></div>
+        <div class="edu-card text-secondary">Belum ada data penyakit edukasi.</div>
       </div>
       {% endfor %}
     </div>
@@ -54,10 +66,7 @@
     <div class="disclaimer-card mt-4">
       <div class="d-flex gap-2 align-items-start">
         <i class="bi bi-shield-exclamation fs-4 text-warning"></i>
-        <div>
-          <h5 class="fw-semibold">Penting</h5>
-          <p class="text-secondary mb-0">Halaman ini hanya edukasi umum. Penyakit yang tercantum di sini <strong>belum dikenali model SIPADI</strong> dan tidak akan muncul sebagai hasil prediksi. Untuk kepastian gejala dan penanganan, hubungi penyuluh pertanian setempat/BPP.</p>
-        </div>
+        <p class="text-secondary mb-0">Informasi bersifat umum dan berstatus draft; verifikasi dengan pakar/penyuluh pertanian setempat sebelum mengambil tindakan.</p>
       </div>
     </div>
   </div>

@@ -80,6 +80,22 @@ Artefak berikut **scope lama K1-K4/bukan_blas** dan **tidak dipakai alur utama D
 
 Jangan hapus sembarangan tanpa keputusan arsip; perlakukan sebagai referensi historis.
 
+## Setup lingkungan
+1. Salin template env lalu isi nilainya:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+2. Variabel wajib:
+   - `DJANGO_SECRET_KEY` - wajib saat `DJANGO_DEBUG=False` (produksi). Buat nilai acak panjang:
+     `python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"`
+   - `DJANGO_DEBUG` - `True` untuk pengembangan lokal, `False` untuk produksi (default `False`).
+   - `DJANGO_ALLOWED_HOSTS` - daftar host dipisah koma, mis. `127.0.0.1,localhost`.
+   - `DJANGO_CSRF_TRUSTED_ORIGINS` - daftar origin dipisah koma, mis. `https://*.trycloudflare.com`.
+3. Perbedaan lokal vs produksi:
+   - **Lokal:** `DJANGO_DEBUG=True` (media/static dilayani Django, detail error tampil). `SECRET_KEY` boleh kunci dev.
+   - **Produksi:** `DJANGO_DEBUG=False`, `DJANGO_SECRET_KEY` acak-panjang, `DJANGO_ALLOWED_HOSTS`/`DJANGO_CSRF_TRUSTED_ORIGINS` sesuai domain. Cookie `Secure` aktif, jadi akses lewat HTTPS.
+4. `.env` dimuat otomatis lewat `python-dotenv` di `config/settings.py`, sehingga berlaku untuk `manage.py`, `runserver`, WSGI, dan ASGI. `.env` tidak di-commit; hanya `.env.example` yang di-commit.
+
 ## Menjalankan (Windows)
 Default aplikasi sekarang **aman untuk produksi**: `DEBUG=False` dan `DJANGO_SECRET_KEY` wajib dari environment.
 

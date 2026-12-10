@@ -17,85 +17,107 @@
 
     <form method="post" enctype="multipart/form-data" class="upload-form" id="multifotoForm">
       {% csrf_token %}
+
+      <svg width="0" height="0" class="camera-sprite" aria-hidden="true" focusable="false" style="position:absolute;">
+        <symbol id="cameraIcon" viewBox="0 0 24 24">
+          <rect x="2.5" y="8" width="19" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/>
+          <path d="M8.1 8l1.1-2.2a1.6 1.6 0 0 1 1.4-.9h2.8a1.6 1.6 0 0 1 1.4.9L15.9 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="13.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.9"/>
+          <circle cx="17.7" cy="10.9" r=".9" fill="#e2b93b"/>
+        </symbol>
+      </svg>
+
       <div class="row g-3">
         <div class="col-md-4">
-          <div class="hero-card h-100">
-            <div class="hero-card-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                <div>
-                  <div class="fw-semibold"><span class="code-badge">1</span> Area gejala</div>
-                  <div class="small text-secondary">Ambil foto pada area gejala atau sebaran gejala.</div>
-                </div>
-                <span class="badge text-bg-light" id="status1">Belum dipilih</span>
-              </div>
-              <div class="slot-preview" id="previewBox1">
-                <div class="preview-empty" id="previewEmpty1">
-                  <i class="bi bi-image fs-2 mb-1"></i>
-                  <div class="small">Belum ada foto</div>
-                </div>
-                <img src="" alt="Preview foto 1" class="preview-img d-none" id="previewImg1">
-              </div>
-              <label class="btn btn-outline-brand w-100 mb-0 mt-3" for="foto1Input">
-                <i class="bi bi-camera me-1"></i> Pilih / Ambil Foto 1
-              </label>
-              <input type="file" name="foto_1" id="foto1Input" accept="image/jpeg,image/png,image/webp" class="d-none" required>
-              <div class="small text-muted mt-2" id="fileName1">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
-              {% if form.foto_1.errors %}<div class="small text-danger mt-1">{{ form.foto_1.errors.0 }}</div>{% endif %}
+          <div class="upload-card h-100">
+            <div class="upload-card-head">
+              <div class="upload-card-title"><span class="code-badge">1</span> Area gejala</div>
+              <span class="upload-status" id="status1" aria-live="polite">Belum dipilih</span>
             </div>
+            <p class="upload-card-desc">Ambil foto pada area gejala atau sebaran gejala.</p>
+            <div class="photo-slot" id="previewBox1" data-slot="1">
+              <label class="photo-drop" for="foto1Input">
+                <input type="file" name="foto_1" id="foto1Input" accept="image/jpeg,image/png,image/webp" class="photo-input visually-hidden" required>
+                <span class="photo-empty" id="previewEmpty1">
+                  <span class="camera-icon-wrap" aria-hidden="true">
+                    <svg class="camera-icon" width="28" height="28" viewBox="0 0 24 24" focusable="false"><use href="#cameraIcon"></use></svg>
+                  </span>
+                  <span class="photo-empty-title">Ketuk untuk ambil foto</span>
+                  <span class="photo-empty-sub">Belum ada foto</span>
+                </span>
+                <img src="" alt="Pratinjau foto 1" class="photo-img d-none" id="previewImg1">
+              </label>
+              <button type="button" class="photo-remove d-none" id="remove1" aria-label="Hapus foto 1">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <label class="btn btn-brand upload-btn w-100" for="foto1Input" id="uploadBtn1">
+              <svg class="upload-btn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#cameraIcon"></use></svg> <span id="btnLabel1">Pilih / Ambil Foto 1</span>
+            </label>
+            <div class="upload-meta" id="fileName1">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
+            {% if form.foto_1.errors %}<div class="small text-danger mt-1">{{ form.foto_1.errors.0 }}</div>{% endif %}
           </div>
         </div>
 
         <div class="col-md-4">
-          <div class="hero-card h-100">
-            <div class="hero-card-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                <div>
-                  <div class="fw-semibold"><span class="code-badge">2</span> Daun keseluruhan</div>
-                  <div class="small text-secondary">Ambil foto pada daun padi secara keseluruhan.</div>
-                </div>
-                <span class="badge text-bg-light" id="status2">Belum dipilih</span>
-              </div>
-              <div class="slot-preview" id="previewBox2">
-                <div class="preview-empty" id="previewEmpty2">
-                  <i class="bi bi-image fs-2 mb-1"></i>
-                  <div class="small">Belum ada foto</div>
-                </div>
-                <img src="" alt="Preview foto 2" class="preview-img d-none" id="previewImg2">
-              </div>
-              <label class="btn btn-outline-brand w-100 mb-0 mt-3" for="foto2Input">
-                <i class="bi bi-camera me-1"></i> Pilih / Ambil Foto 2
-              </label>
-              <input type="file" name="foto_2" id="foto2Input" accept="image/jpeg,image/png,image/webp" class="d-none" required>
-              <div class="small text-muted mt-2" id="fileName2">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
-              {% if form.foto_2.errors %}<div class="small text-danger mt-1">{{ form.foto_2.errors.0 }}</div>{% endif %}
+          <div class="upload-card h-100">
+            <div class="upload-card-head">
+              <div class="upload-card-title"><span class="code-badge">2</span> Daun keseluruhan</div>
+              <span class="upload-status" id="status2" aria-live="polite">Belum dipilih</span>
             </div>
+            <p class="upload-card-desc">Ambil foto pada daun padi secara keseluruhan.</p>
+            <div class="photo-slot" id="previewBox2" data-slot="2">
+              <label class="photo-drop" for="foto2Input">
+                <input type="file" name="foto_2" id="foto2Input" accept="image/jpeg,image/png,image/webp" class="photo-input visually-hidden" required>
+                <span class="photo-empty" id="previewEmpty2">
+                  <span class="camera-icon-wrap" aria-hidden="true">
+                    <svg class="camera-icon" width="28" height="28" viewBox="0 0 24 24" focusable="false"><use href="#cameraIcon"></use></svg>
+                  </span>
+                  <span class="photo-empty-title">Ketuk untuk ambil foto</span>
+                  <span class="photo-empty-sub">Belum ada foto</span>
+                </span>
+                <img src="" alt="Pratinjau foto 2" class="photo-img d-none" id="previewImg2">
+              </label>
+              <button type="button" class="photo-remove d-none" id="remove2" aria-label="Hapus foto 2">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <label class="btn btn-brand upload-btn w-100" for="foto2Input" id="uploadBtn2">
+              <svg class="upload-btn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#cameraIcon"></use></svg> <span id="btnLabel2">Pilih / Ambil Foto 2</span>
+            </label>
+            <div class="upload-meta" id="fileName2">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
+            {% if form.foto_2.errors %}<div class="small text-danger mt-1">{{ form.foto_2.errors.0 }}</div>{% endif %}
           </div>
         </div>
 
         <div class="col-md-4">
-          <div class="hero-card h-100">
-            <div class="hero-card-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                <div>
-                  <div class="fw-semibold"><span class="code-badge">3</span> Batang area gejala</div>
-                  <div class="small text-secondary">Ambil foto pada batang padi area gejala atau sebaran gejala.</div>
-                </div>
-                <span class="badge text-bg-light" id="status3">Belum dipilih</span>
-              </div>
-              <div class="slot-preview" id="previewBox3">
-                <div class="preview-empty" id="previewEmpty3">
-                  <i class="bi bi-image fs-2 mb-1"></i>
-                  <div class="small">Belum ada foto</div>
-                </div>
-                <img src="" alt="Preview foto 3" class="preview-img d-none" id="previewImg3">
-              </div>
-              <label class="btn btn-outline-brand w-100 mb-0 mt-3" for="foto3Input">
-                <i class="bi bi-camera me-1"></i> Pilih / Ambil Foto 3
-              </label>
-              <input type="file" name="foto_3" id="foto3Input" accept="image/jpeg,image/png,image/webp" class="d-none" required>
-              <div class="small text-muted mt-2" id="fileName3">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
-              {% if form.foto_3.errors %}<div class="small text-danger mt-1">{{ form.foto_3.errors.0 }}</div>{% endif %}
+          <div class="upload-card h-100">
+            <div class="upload-card-head">
+              <div class="upload-card-title"><span class="code-badge">3</span> Batang area gejala</div>
+              <span class="upload-status" id="status3" aria-live="polite">Belum dipilih</span>
             </div>
+            <p class="upload-card-desc">Ambil foto pada batang padi area gejala atau sebaran gejala.</p>
+            <div class="photo-slot" id="previewBox3" data-slot="3">
+              <label class="photo-drop" for="foto3Input">
+                <input type="file" name="foto_3" id="foto3Input" accept="image/jpeg,image/png,image/webp" class="photo-input visually-hidden" required>
+                <span class="photo-empty" id="previewEmpty3">
+                  <span class="camera-icon-wrap" aria-hidden="true">
+                    <svg class="camera-icon" width="28" height="28" viewBox="0 0 24 24" focusable="false"><use href="#cameraIcon"></use></svg>
+                  </span>
+                  <span class="photo-empty-title">Ketuk untuk ambil foto</span>
+                  <span class="photo-empty-sub">Belum ada foto</span>
+                </span>
+                <img src="" alt="Pratinjau foto 3" class="photo-img d-none" id="previewImg3">
+              </label>
+              <button type="button" class="photo-remove d-none" id="remove3" aria-label="Hapus foto 3">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <label class="btn btn-brand upload-btn w-100" for="foto3Input" id="uploadBtn3">
+              <svg class="upload-btn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#cameraIcon"></use></svg> <span id="btnLabel3">Pilih / Ambil Foto 3</span>
+            </label>
+            <div class="upload-meta" id="fileName3">Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.</div>
+            {% if form.foto_3.errors %}<div class="small text-danger mt-1">{{ form.foto_3.errors.0 }}</div>{% endif %}
           </div>
         </div>
       </div>
@@ -103,7 +125,7 @@
       <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mt-4">
         <div class="small text-muted">Format JPG, PNG, atau WebP. Maks {{ max_mb }}MB per foto. Bisa ambil dari kamera atau galeri. EXIF/GPS dihapus saat disimpan.</div>
         <button type="submit" class="btn btn-brand px-4" id="submitBtn" disabled>
-          <i class="bi bi-search me-1"></i> Proses 3 Foto
+          <i class="bi bi-search me-1" aria-hidden="true"></i> Proses 3 Foto
         </button>
       </div>
 
@@ -133,50 +155,175 @@
 </section>
 
 <script>
-  const slots = [
-    { input: 'foto1Input', img: 'previewImg1', empty: 'previewEmpty1', status: 'status1', name: 'fileName1' },
-    { input: 'foto2Input', img: 'previewImg2', empty: 'previewEmpty2', status: 'status2', name: 'fileName2' },
-    { input: 'foto3Input', img: 'previewImg3', empty: 'previewEmpty3', status: 'status3', name: 'fileName3' },
-  ];
-  const submitBtn = document.getElementById('submitBtn');
+  (function () {
+    const slots = [
+      { n: 1, input: 'foto1Input', box: 'previewBox1', img: 'previewImg1', empty: 'previewEmpty1', status: 'status1', name: 'fileName1', btn: 'btnLabel1', remove: 'remove1' },
+      { n: 2, input: 'foto2Input', box: 'previewBox2', img: 'previewImg2', empty: 'previewEmpty2', status: 'status2', name: 'fileName2', btn: 'btnLabel2', remove: 'remove2' },
+      { n: 3, input: 'foto3Input', box: 'previewBox3', img: 'previewImg3', empty: 'previewEmpty3', status: 'status3', name: 'fileName3', btn: 'btnLabel3', remove: 'remove3' },
+    ];
+    const submitBtn = document.getElementById('submitBtn');
+    const HINT = 'Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.';
+    const objectUrls = {};
 
-  function refreshSubmit() {
-    const count = slots.filter((slot) => {
+    function refreshSubmit() {
+      const count = slots.filter((slot) => {
+        const input = document.getElementById(slot.input);
+        return input && input.files && input.files.length > 0;
+      }).length;
+      if (submitBtn) submitBtn.disabled = count < 3;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return '';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function setReady(slot, file) {
+      const status = document.getElementById(slot.status);
+      const name = document.getElementById(slot.name);
+      const btn = document.getElementById(slot.btn);
+      const removeBtn = document.getElementById(slot.remove);
+      if (status) {
+        status.className = 'upload-status is-ready';
+        status.innerHTML = '<i class="bi bi-check-lg" aria-hidden="true"></i> Siap';
+      }
+      if (name) {
+        const size = formatBytes(file.size);
+        name.classList.add('is-ready');
+        name.textContent = size ? file.name + ' · ' + size : file.name;
+        name.title = size ? file.name + ' (' + size + ')' : file.name;
+      }
+      if (btn) btn.textContent = 'Ganti Foto ' + slot.n;
+      if (removeBtn) removeBtn.classList.remove('d-none');
+    }
+
+    function resetSlot(slot) {
       const input = document.getElementById(slot.input);
-      return input && input.files && input.files.length > 0;
-    }).length;
-    if (submitBtn) submitBtn.disabled = count < 3;
-  }
-
-  slots.forEach((slot) => {
-    const input = document.getElementById(slot.input);
-    const img = document.getElementById(slot.img);
-    const empty = document.getElementById(slot.empty);
-    const status = document.getElementById(slot.status);
-    const name = document.getElementById(slot.name);
-    if (!input) return;
-    input.addEventListener('change', (event) => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) {
+      const img = document.getElementById(slot.img);
+      const empty = document.getElementById(slot.empty);
+      const status = document.getElementById(slot.status);
+      const name = document.getElementById(slot.name);
+      const btn = document.getElementById(slot.btn);
+      const removeBtn = document.getElementById(slot.remove);
+      if (objectUrls[slot.n]) {
+        URL.revokeObjectURL(objectUrls[slot.n]);
+        delete objectUrls[slot.n];
+      }
+      if (input) input.value = '';
+      if (img) {
         img.classList.add('d-none');
         img.removeAttribute('src');
-        if (empty) empty.classList.remove('d-none');
-        if (status) { status.textContent = 'Belum dipilih'; status.className = 'badge text-bg-light'; }
-        if (name) name.textContent = 'Ambil dari kamera atau galeri. JPG/PNG/WebP, maks {{ max_mb }}MB.';
-        refreshSubmit();
-        return;
       }
-      if (name) name.textContent = file.name;
-      if (file.type && file.type.startsWith('image/')) {
-        img.src = URL.createObjectURL(file);
-        img.classList.remove('d-none');
-        if (empty) empty.classList.add('d-none');
-        if (status) { status.textContent = 'Siap'; status.className = 'badge text-bg-success'; }
-      } else {
-        if (status) { status.textContent = 'Bukan gambar'; status.className = 'badge text-bg-danger'; }
+      if (empty) empty.classList.remove('d-none');
+      if (status) {
+        status.className = 'upload-status';
+        status.textContent = 'Belum dipilih';
       }
+      if (name) {
+        name.classList.remove('is-ready');
+        name.textContent = HINT;
+        name.removeAttribute('title');
+      }
+      if (btn) btn.textContent = 'Pilih / Ambil Foto ' + slot.n;
+      if (removeBtn) removeBtn.classList.add('d-none');
       refreshSubmit();
+    }
+
+    slots.forEach((slot) => {
+      const input = document.getElementById(slot.input);
+      const box = document.getElementById(slot.box);
+      const img = document.getElementById(slot.img);
+      const empty = document.getElementById(slot.empty);
+      const status = document.getElementById(slot.status);
+      const removeBtn = document.getElementById(slot.remove);
+      if (!input) return;
+
+      input.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+          resetSlot(slot);
+          return;
+        }
+        if (objectUrls[slot.n]) {
+          URL.revokeObjectURL(objectUrls[slot.n]);
+        }
+        if (file.type && file.type.startsWith('image/')) {
+          const url = URL.createObjectURL(file);
+          objectUrls[slot.n] = url;
+          if (img) {
+            img.src = url;
+            img.classList.remove('d-none');
+          }
+          if (empty) empty.classList.add('d-none');
+          setReady(slot, file);
+        } else {
+          if (status) {
+            status.className = 'upload-status is-error';
+            status.textContent = 'Bukan gambar';
+          }
+          if (img) {
+            img.classList.add('d-none');
+            img.removeAttribute('src');
+          }
+          if (empty) empty.classList.remove('d-none');
+        }
+        refreshSubmit();
+      });
+
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => resetSlot(slot));
+      }
+
+      if (box) {
+        ['dragenter', 'dragover'].forEach((type) => {
+          box.addEventListener(type, (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            box.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'dragend', 'drop'].forEach((type) => {
+          box.addEventListener(type, (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            box.classList.remove('is-dragover');
+          });
+        });
+        box.addEventListener('drop', (event) => {
+          const files = event.dataTransfer && event.dataTransfer.files;
+          if (!files || !files.length) return;
+          try {
+            const dt = new DataTransfer();
+            dt.items.add(files[0]);
+            input.files = dt.files;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          } catch (err) {
+            /* Drop tidak didukung: abaikan, pengguna tetap bisa memilih lewat tombol. */
+          }
+        });
+      }
     });
-  });
+
+    const mobileQuery = window.matchMedia('(max-width: 767.98px)');
+    function syncCapture() {
+      document.querySelectorAll('.photo-input').forEach((input) => {
+        if (mobileQuery.matches) {
+          if (!input.hasAttribute('capture')) input.setAttribute('capture', 'environment');
+        } else {
+          input.removeAttribute('capture');
+        }
+      });
+    }
+    syncCapture();
+    if (mobileQuery.addEventListener) {
+      mobileQuery.addEventListener('change', syncCapture);
+    } else if (mobileQuery.addListener) {
+      mobileQuery.addListener(syncCapture);
+    }
+
+    refreshSubmit();
+  })();
 </script>
 {% endblock %}

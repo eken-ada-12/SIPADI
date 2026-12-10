@@ -9,6 +9,7 @@ from django.views.decorators.http import require_POST
 
 from ml.multifoto import combine_photo_results
 
+from .data_penyakit import PENYAKIT_EDUKASI
 from .forms import IdentifikasiForm, UmpanBalikForm
 from .ml_loader import predict_image, get_model_info
 from .models import Penyakit, Prediksi, PrediksiFoto
@@ -373,7 +374,7 @@ def riwayat(request):
 
 
 def penyakit_lain(request):
-    return render(request, "core/penyakit_lain.html", {"items": _edukasi_penyakit_list()})
+    return render(request, "core/penyakit_lain.html", {"items": PENYAKIT_EDUKASI})
 
 
 @require_POST

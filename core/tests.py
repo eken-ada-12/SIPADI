@@ -82,11 +82,14 @@ class PageTests(TestCase):
     def test_penyakit_lain_page_renders(self):
         response = self.client.get(reverse("core:penyakit_lain"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Penyakit Lain (Belum Dikenali Model)")
-        self.assertContains(response, "Gosong palsu")
-        self.assertContains(response, "Bercak garis bakteri")
-        self.assertContains(response, "Kerdil hampa")
-        self.assertContains(response, "Gejala di foto tidak cocok?")
+        self.assertContains(response, "Penyakit Padi")
+        self.assertContains(response, "Hawar daun bakteri (kresek)")
+        self.assertContains(response, "Bercak cokelat sempit")
+        self.assertContains(response, "Hawar pelepah")
+        self.assertContains(response, "Tungro")
+        self.assertContains(response, "Blas")
+        self.assertContains(response, "Daftar di bawah ini hanya informasi edukasi umum (draft, perlu verifikasi pakar).")
+        self.assertContains(response, "Informasi bersifat umum dan berstatus draft; verifikasi dengan pakar/penyuluh pertanian setempat sebelum mengambil tindakan.")
 
 
 class MappingTests(TestCase):
